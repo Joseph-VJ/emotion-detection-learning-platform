@@ -1,0 +1,89 @@
+# Hidden configuration folders (AI agents, IDE configs)
+.agent/
+.claude/
+.codex/
+.github/
+.kilocode/
+.opencode/
+
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Build outputs
+client/dist/
+client/build/
+*.min.js
+*.min.css
+
+# Uploads & temp files
+server/uploads/*
+!server/uploads/.gitkeep
+*.tmp
+*.temp
+
+# Database
+*.sqlite
+*.db
+
+# AI Models (too large for git)
+ai-service/models/*
+!ai-service/models/.gitkeep
+*.h5
+*.pb
+*.onnx
+*.tflite
+
+# Backups
+*.backup
+*.bak
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Cache
+.cache/
+.parcel-cache/
+
+# Media files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Archives
+*.zip
+*.rar
+*.tar
+*.gz
+
+# System files
+nul

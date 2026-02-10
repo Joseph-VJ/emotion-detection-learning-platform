@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduQuest Zenith Global Leaderboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "cobalt": {
+                        DEFAULT: "#0047AB", // Cobalt Blue
+                        dark: "#002D62",    // Deep Cobalt
+                        light: "#4169E1",   // Royal Blueish
+                        subtle: "rgba(0, 71, 171, 0.05)",
+                        glow: "rgba(0, 71, 171, 0.4)"
+                    },
+                    "ivory": {
+                        DEFAULT: "#FFFFF0",
+                        canvas: "#FDFBF7",
+                        surface: "#FFFFFF"
+                    },
+                    "emerald": {
+                        soft: "#34D399",
+                        action: "#10B981",
+                        dark: "#059669"
+                    },
+                    "slate": {
+                        800: "#1e293b",
+                        900: "#0f172a"
+                    }
+                },
+                fontFamily: {
+                    "display": ["Inter", "sans-serif"]
+                },
+                boxShadow: {
+                    'glass': '0 8px 32px 0 rgba(0, 45, 98, 0.1)',
+                    'card': '0 2px 10px rgba(0, 71, 171, 0.05)',
+                    'glow': '0 0 20px rgba(0, 71, 171, 0.15)'
+                },
+                backgroundImage: {
+                    'trophy-glass': 'linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.1) 100%)',
+                    'hero-shine': 'radial-gradient(circle at 50% 0%, rgba(65, 105, 225, 0.15) 0%, rgba(253, 251, 247, 0) 70%)'
+                }
+            },
+        },
+    }
+</script>
+<style>
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #0047AB;
+    }
+    body {
+        background: linear-gradient(180deg, #F3F4F6 0%, #FDFBF7 100%);
+        color: #1e293b;
+    }
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .leader-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .leader-card:hover {
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 40px -10px rgba(0, 71, 171, 0.15);
+        border-color: rgba(65, 105, 225, 0.3);
+        transform: translateY(-1px);
+    }
+    .sidebar-bg {
+        background: linear-gradient(180deg, #00308F 0%, #002D62 100%);
+        box-shadow: 4px 0 24px rgba(0, 45, 98, 0.15);
+    }.trophy-glass {
+        background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.2) 100%);
+        border-top: 1px solid rgba(255,255,255,0.8);
+        border-left: 1px solid rgba(255,255,255,0.8);
+        border-right: 1px solid rgba(255,255,255,0.2);
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        box-shadow: 
+            0 8px 32px 0 rgba(0, 71, 171, 0.1),
+            inset 0 0 20px rgba(255,255,255,0.5);
+        backdrop-filter: blur(12px);
+    }
+    .shine-overlay {
+        background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.8) 50%, transparent 60%);
+        background-size: 200% 200%;
+        animation: shine 4s infinite;
+    }
+    @keyframes shine {
+        0% { background-position: 200% 200%; }
+        100% { background-position: -200% -200%; }
+    }
+</style>
+</head>
+<body class="font-display overflow-hidden selection:bg-cobalt-light selection:text-white h-screen w-full relative bg-[#FDFBF7]">
+<div class="fixed top-[-20%] left-[20%] w-[800px] h-[800px] bg-cobalt-light/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-emerald-soft/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<div class="relative flex h-full w-full overflow-hidden z-10">
+<aside class="hidden md:flex flex-col w-[90px] lg:w-[100px] h-[calc(100vh-2rem)] m-4 rounded-[24px] sidebar-bg z-20 items-center py-8 gap-8 shrink-0 relative text-white">
+<div class="flex flex-col items-center gap-2 mb-4 cursor-pointer group">
+<div class="size-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20 group-hover:bg-emerald-action transition-all duration-300">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">school</span>
+</div>
+</div>
+<nav class="flex flex-col gap-6 w-full px-4 flex-1 items-center justify-center">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">home</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Overview</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">auto_stories</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Courses</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl bg-white text-cobalt-dark shadow-lg cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined filled">trophy</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Leaderboard</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">monitoring</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Progress</div>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-6 items-center w-full px-4">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-emerald-action shadow-md" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx2eR7ifynJ2KDqyMCJrA3_5I6hgCIfQP6mALX_1jzZGzDz9S6nEehWMJmGzKtOKqXIg5bN10Tm_L5LGQBT9wvQueJiWNPJ3jE5sOcosknILXyNXaDk4c_g2YemM-o578pRhb3jmaxu3ZBmNWjGWjPpgwcrCRE13jKd6ZDwy7O_CAK_ria1-XOB6EThB0oteRyznf9NmZx5GKmi9xSy6u9re7K32wM7QXA5x3hQ8zcZvoXjHtuuua6_tYYQk0HxFAnurGFltsUoBK4');"></div>
+</div>
+</aside>
+<main class="flex-1 h-full overflow-y-auto relative z-10 p-6 md:p-8 scroll-smooth bg-hero-shine">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-8 pb-20">
+<header class="flex items-center justify-between w-full py-2 mb-2">
+<div class="flex items-center gap-3 pl-2">
+<span class="text-slate-400 font-medium tracking-wide text-sm">Community</span>
+<span class="text-slate-300 text-xs material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span class="text-cobalt-dark font-semibold tracking-wide text-sm">Hall of Fame</span>
+</div>
+<div class="flex items-center gap-4 pr-2">
+<div class="hidden sm:flex items-center gap-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm h-11 group focus-within:ring-2 ring-cobalt-DEFAULT/20 transition-all border border-cobalt-subtle shadow-sm">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+<input class="bg-transparent border-none text-sm text-slate-700 placeholder-slate-400 focus:ring-0 w-48 md:w-64" placeholder="Search learners..." type="text"/>
+</div>
+<button class="size-11 rounded-full bg-white flex items-center justify-center text-cobalt-dark hover:bg-cobalt-subtle transition-colors relative border border-cobalt-subtle shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-3 right-3.5 size-2 rounded-full bg-emerald-action border border-white"></span>
+</button>
+</div>
+</header>
+<section class="relative w-full flex flex-col items-center pt-8 pb-12">
+<div class="text-center mb-12 relative z-10">
+<h1 class="text-4xl md:text-5xl font-light text-slate-900 tracking-tight mb-2">Zenith <span class="font-bold text-cobalt-DEFAULT">Global Leaderboard</span></h1>
+<p class="text-slate-500 font-light tracking-wide">Recognizing excellence in algorithmic mastery.</p>
+</div>
+<div class="flex items-end justify-center gap-6 md:gap-8 w-full max-w-4xl relative z-10 perspective-[1000px]">
+<div class="flex flex-col items-center group relative top-8 hover:-translate-y-2 transition-transform duration-500">
+<div class="relative z-20 mb-[-30px]">
+<div class="w-20 h-20 rounded-full border-[3px] border-slate-300 shadow-xl relative z-10 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0nyQwqKLUU0Lp7tGQCiWtJSFKy5jmUZPQHaKFY_SPHqksRSrQFAfRWDzookh7zIAOA_DsDmd-LlkO5PRirjMP3DLRlmAYZK2qzwgmRqrPhbJNFmaEBBhFVpPTtmXSBiEAG4WupRLv7U7pHDyxLJxI7k6IUi0cIVmC4kazGOfnKdlyyOmhbZV_A6x8431tbonwn252s5tRJvwYdSzGU54fgg5i2YwX6mz87ycrBJrfbCPuVsr5wMg5d9-xKDkd95hf5t1Np-eGqkrc');"></div>
+<div class="absolute -bottom-2 -right-2 bg-slate-200 text-slate-600 size-8 rounded-full flex items-center justify-center font-bold text-sm border-2 border-white shadow-md">2</div>
+</div>
+<div class="trophy-glass w-[200px] h-[220px] rounded-t-[32px] rounded-b-[16px] flex flex-col items-center justify-center pt-10 pb-6 px-4 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-slate-100/30 to-slate-200/10 pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-slate-400 to-transparent opacity-50"></div>
+<h3 class="text-lg font-semibold text-slate-800 mt-2">David Chen</h3>
+<p class="text-xs text-cobalt-light font-medium uppercase tracking-wider mb-3">Algorithmist</p>
+<div class="flex flex-col items-center w-full gap-1">
+<span class="text-2xl font-light text-slate-800">12,450</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest">Total XP</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center group relative z-30 hover:-translate-y-3 transition-transform duration-500">
+<div class="absolute top-[-100px] w-[300px] h-[300px] bg-gradient-to-b from-yellow-200/20 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-20 mb-[-40px]">
+<div class="w-28 h-28 rounded-full border-[4px] border-yellow-400 shadow-[0_0_30px_rgba(250,204,21,0.3)] relative z-10 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx2eR7ifynJ2KDqyMCJrA3_5I6hgCIfQP6mALX_1jzZGzDz9S6nEehWMJmGzKtOKqXIg5bN10Tm_L5LGQBT9wvQueJiWNPJ3jE5sOcosknILXyNXaDk4c_g2YemM-o578pRhb3jmaxu3ZBmNWjGWjPpgwcrCRE13jKd6ZDwy7O_CAK_ria1-XOB6EThB0oteRyznf9NmZx5GKmi9xSy6u9re7K32wM7QXA5x3hQ8zcZvoXjHtuuua6_tYYQk0HxFAnurGFltsUoBK4');"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-yellow-500 animate-bounce drop-shadow-lg">
+<span class="material-symbols-outlined text-[40px] filled">crown</span>
+</div>
+<div class="absolute -bottom-3 -right-1 bg-yellow-400 text-yellow-900 size-10 rounded-full flex items-center justify-center font-bold text-lg border-2 border-white shadow-md">1</div>
+</div>
+<div class="trophy-glass w-[240px] h-[280px] rounded-t-[40px] rounded-b-[20px] flex flex-col items-center justify-center pt-14 pb-6 px-4 text-center relative overflow-hidden ring-1 ring-yellow-400/30 shadow-[0_20px_60px_-10px_rgba(250,204,21,0.15)]">
+<div class="shine-overlay absolute inset-0 opacity-20 pointer-events-none"></div>
+<div class="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-gradient-to-br from-emerald-400/10 via-transparent to-cobalt-light/10 blur-xl pointer-events-none"></div>
+<h3 class="text-xl font-bold text-slate-900 mt-2">Alexander V.</h3>
+<p class="text-xs text-emerald-600 font-bold uppercase tracking-wider mb-4 px-2 py-0.5 bg-emerald-50 rounded-full border border-emerald-100">Grandmaster</p>
+<div class="flex flex-col items-center w-full gap-1">
+<span class="text-3xl font-light text-cobalt-dark">15,890</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest">Total XP</span>
+</div>
+<div class="w-full mt-4 h-1.5 bg-slate-100 rounded-full overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 bg-emerald-action w-[92%] shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center group relative top-12 hover:-translate-y-2 transition-transform duration-500">
+<div class="relative z-20 mb-[-30px]">
+<div class="w-20 h-20 rounded-full border-[3px] border-amber-700/50 shadow-xl relative z-10 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_Dv5SSGCbaCNMWExCqPTXV-LdXck0yYIC8sn3thq9Q1cNhK58dpb6bIEEBlQkmWPAJrAV5l4D2mIA9fg9QlhUCz6052UHnC41yzgVZxX0a6qUKuPQ8xhWI-rBVBLhJ-hcfGLV-2whXJpxFR4I0p2HoE9hi02bdRG2l4pXQJh11bAXqTG_u0duCH6_GjlpwcJrwSE2cl7IOXJdPdH-QLQffC67cXdcd0k1ebdXxmrNuxkvPJBNI-t0ekcjE92nHLV2Uhid2W9yTvt7');"></div>
+<div class="absolute -bottom-2 -right-2 bg-amber-700 text-white size-8 rounded-full flex items-center justify-center font-bold text-sm border-2 border-white shadow-md">3</div>
+</div>
+<div class="trophy-glass w-[200px] h-[200px] rounded-t-[32px] rounded-b-[16px] flex flex-col items-center justify-center pt-10 pb-6 px-4 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-amber-50/30 to-amber-100/10 pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-700 to-transparent opacity-30"></div>
+<h3 class="text-lg font-semibold text-slate-800 mt-2">Sarah Jenkins</h3>
+<p class="text-xs text-cobalt-light font-medium uppercase tracking-wider mb-3">Full Stack</p>
+<div class="flex flex-col items-center w-full gap-1">
+<span class="text-2xl font-light text-slate-800">11,200</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest">Total XP</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center justify-between px-6 pb-2 border-b border-slate-200/60">
+<div class="grid grid-cols-12 w-full gap-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+<div class="col-span-1 text-center">Rank</div>
+<div class="col-span-4">Learner</div>
+<div class="col-span-3">Current Progress</div>
+<div class="col-span-2 text-center">Last Milestone</div>
+<div class="col-span-2 text-right">Total XP</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="glass-panel leader-card rounded-xl p-4 grid grid-cols-12 items-center gap-4 group cursor-pointer border-l-4 border-l-transparent hover:border-l-cobalt-DEFAULT">
+<div class="col-span-1 flex justify-center">
+<span class="text-slate-500 font-mono font-medium">04</span>
+</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200 bg-cover bg-center ring-2 ring-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLPLb8ft77tQ1iG37Ghz8WxZYRgG8A7iQGNWt9rcme_SiwSyLOVnz5kGAh4jI4zALTJTmJyHnbO7HKrpfWjUjC4fwo6YqrQwdWgAG8phNOtuGZekCzIHL3zDHxzXlXPBvIAE2iFmwak17BVE6HVk53NKhRLzwqi6FEHyZzXP_2CYrFT_3Fu3BFdyzZVglmvc0jKTN-JA2_XPqD7tC8OsOkaQct8dQAihNkrYeDeGeWfK3R0r0Nhy5u39kp3gwxILBZjRC_P6TYGEAR');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800 group-hover:text-cobalt-DEFAULT transition-colors">Michael Ross</span>
+<span class="text-[10px] text-slate-400">Senior Developer</span>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] text-slate-400">
+<span>Lvl 42</span>
+<span class="text-emerald-600 font-bold">85%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-soft w-[85%] shadow-[0_0_8px_rgba(52,211,153,0.4)]"></div>
+</div>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 rounded-full bg-cobalt-subtle text-cobalt-dark text-[10px] font-bold uppercase tracking-wider border border-cobalt-DEFAULT/10">React Pro</span>
+</div>
+<div class="col-span-2 text-right pr-2">
+<span class="font-mono text-slate-700 font-medium">10,950</span>
+</div>
+</div>
+<div class="glass-panel leader-card rounded-xl p-4 grid grid-cols-12 items-center gap-4 group cursor-pointer border-l-4 border-l-transparent hover:border-l-cobalt-DEFAULT">
+<div class="col-span-1 flex justify-center">
+<span class="text-slate-500 font-mono font-medium">05</span>
+</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200 bg-cover bg-center ring-2 ring-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARyMuFO7p_dPZh0S9OPd93_nCBbqri_g-alMz0cX-yDeSTjMrs9O1WrZ5kwW0VU1K_tuoPFgGBfvZr_bC3_Q6gYbs_gOqDP1xdn0RBoD9MjN3E_LYeTRHO_EyMgToArIJ8CUVs-L9Dm5-S9mUqMy7J5jFXMkrQ7y_t7-2sQB6GRNiVwN_7aiFyxyodEioc5CNTJmaeSlqPVAKMP3Lg3qScVQ9aDPXeikCrXLSvHWl3fNJZhGO0IyElzp8wkEMeCANj8YOjI7J5JjLA');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800 group-hover:text-cobalt-DEFAULT transition-colors">Emma Watson</span>
+<span class="text-[10px] text-slate-400">Data Scientist</span>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] text-slate-400">
+<span>Lvl 40</span>
+<span class="text-emerald-600 font-bold">62%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-soft w-[62%] shadow-[0_0_8px_rgba(52,211,153,0.4)]"></div>
+</div>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wider border border-emerald-100">Pythonista</span>
+</div>
+<div class="col-span-2 text-right pr-2">
+<span class="font-mono text-slate-700 font-medium">10,420</span>
+</div>
+</div>
+<div class="glass-panel leader-card rounded-xl p-4 grid grid-cols-12 items-center gap-4 group cursor-pointer border-l-4 border-l-transparent hover:border-l-cobalt-DEFAULT">
+<div class="col-span-1 flex justify-center">
+<span class="text-slate-500 font-mono font-medium">06</span>
+</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200 bg-cover bg-center ring-2 ring-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0wSlYDcLp70wf073JA5zMqgR9Z3SpiGgetD1qPEPJ4mIXxJ9OWULpfEUkW8bk9aklwU1ldfbFP6G36LiH3yFSYTNs2ZMoex6To6Ezt6kCJSlq6_WNF63QiKsrBDKj5b9SzimITsfZYSRAFNLOxvAD00ViEIrbinb-IJ-pnqc-9iyrYryfQpzOqlTbl1yl1uUz7DCyYIcUp-37dAzNI8MPeWgzAUTCccKcT-qPZu30TgMRTmwtK4XWOPJ1Xa6yyd6eE8FakFlJK4a_');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800 group-hover:text-cobalt-DEFAULT transition-colors">James Kim</span>
+<span class="text-[10px] text-slate-400">Frontend Dev</span>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] text-slate-400">
+<span>Lvl 38</span>
+<span class="text-emerald-600 font-bold">91%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-soft w-[91%] shadow-[0_0_8px_rgba(52,211,153,0.4)]"></div>
+</div>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-[10px] font-bold uppercase tracking-wider border border-purple-100">Design Sys</span>
+</div>
+<div class="col-span-2 text-right pr-2">
+<span class="font-mono text-slate-700 font-medium">9,850</span>
+</div>
+</div>
+<div class="glass-panel leader-card rounded-xl p-4 grid grid-cols-12 items-center gap-4 group cursor-pointer border-l-4 border-l-transparent hover:border-l-cobalt-DEFAULT">
+<div class="col-span-1 flex justify-center">
+<span class="text-slate-500 font-mono font-medium">07</span>
+</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200 bg-cover bg-center ring-2 ring-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNsUMUQLnpw2s2CXWW21VBjB6zK1jYsr8B4c_U1s9PnM0Hm78Z1NXJ3u8S1mAvWPKhZQcGX2y4nmBe9_pETUtv4rRd2knfolREkxKcCuROllf1JOdMbwTUQvFLOAKKZQAn42HE-2Kur8qpGCylCcYH8rzocQpLKeBY74ctzjEMEG1Z6-C4UPr3hIJEKPwJL73tIPQjxwdzVNXTPykrkAHJVmLC4OnZErYquilioUxFbwPT5g6-aw71ssOGOc4RJzoNstFy1nophif6');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800 group-hover:text-cobalt-DEFAULT transition-colors">Sophia Lopez</span>
+<span class="text-[10px] text-slate-400">Mobile Eng</span>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] text-slate-400">
+<span>Lvl 37</span>
+<span class="text-emerald-600 font-bold">45%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-soft w-[45%] shadow-[0_0_8px_rgba(52,211,153,0.4)]"></div>
+</div>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-[10px] font-bold uppercase tracking-wider border border-orange-100">Flutter</span>
+</div>
+<div class="col-span-2 text-right pr-2">
+<span class="font-mono text-slate-700 font-medium">9,200</span>
+</div>
+</div>
+<div class="glass-panel leader-card rounded-xl p-4 grid grid-cols-12 items-center gap-4 group cursor-pointer border-l-4 border-l-transparent hover:border-l-cobalt-DEFAULT">
+<div class="col-span-1 flex justify-center">
+<span class="text-slate-500 font-mono font-medium">08</span>
+</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200 bg-cover bg-center ring-2 ring-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn3q0XNkfSDeotsG34HfkRThk9PrRZ1l8I9q8mjgqjWoXfFxh2GlVCtgHR4AAfQoSC5r-liU3pZ-cUckmKger_Zc_hD-ZyVwhmIWPzoF73OWoYOWftRmeio371-pTECHbQqUuvvDZ-NNlhAmvZudN-p30NN4m8B0EqhiZ0JGwY5ISohUIpJjlxOb8D_olrm1mIO2ffU3FWMqzBGLVDH4BK3eiRDRKHd1CoDA6EHM5FaGLq6IeUy1K1PKZXdtzKVZxVVVU38aMU8aJr');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800 group-hover:text-cobalt-DEFAULT transition-colors">Daniel Miller</span>
+<span class="text-[10px] text-slate-400">DevOps Eng</span>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] text-slate-400">
+<span>Lvl 35</span>
+<span class="text-emerald-600 font-bold">20%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-soft w-[20%] shadow-[0_0_8px_rgba(52,211,153,0.4)]"></div>
+</div>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-[10px] font-bold uppercase tracking-wider border border-gray-200">Docker</span>
+</div>
+<div class="col-span-2 text-right pr-2">
+<span class="font-mono text-slate-700 font-medium">8,940</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body></html>

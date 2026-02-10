@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuest - Learning Evolved</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN for dev simplicity) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cobalt: {
+                            DEFAULT: '#0047AB',
+                            dark: '#002D62',
+                            light: '#4169E1',
+                            subtle: 'rgba(0, 71, 171, 0.08)'
+                        },
+                        ivory: {
+                            DEFAULT: '#FFFFF0',
+                            canvas: '#FDFBF7',
+                            surface: '#FFFFFF'
+                        },
+                        emerald: {
+                            soft: '#34D399',
+                            action: '#10B981',
+                            dark: '#059669'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body class="bg-ivory-canvas text-slate-800 antialiased h-screen overflow-hidden selection:bg-cobalt-light selection:text-white">
+
+    <!-- App Root -->
+    <div id="app" class="h-full w-full"></div>
+
+    <!-- Main Entry Point -->
+    <script type="module" src="/assets/js/core/App.js"></script>
+</body>
+</html>

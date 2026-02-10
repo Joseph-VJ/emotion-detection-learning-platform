@@ -1,0 +1,661 @@
+{
+  "summary": {
+    "generatedAt": "2026-02-09T15:02:56.148739",
+    "total": 42,
+    "pass": 39,
+    "fail": 3
+  },
+  "results": [
+    {
+      "role": "customer",
+      "page": "dashboard",
+      "status": "PASS",
+      "expected": "Welcome back",
+      "heading": "Welcome back, Demo Student.",
+      "notes": "Customer home",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/dashboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "catalog",
+      "status": "PASS",
+      "expected": "Course Catalog",
+      "heading": "Course Catalog",
+      "notes": "Sidebar -> Courses",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/catalog.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "course-detail",
+      "status": "PASS",
+      "expected": "About This Course",
+      "heading": "Introduction to Python",
+      "notes": "Open first course",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/course-detail.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "classroom",
+      "status": "FAIL",
+      "expected": "Focus Level",
+      "heading": "Introduction to Python",
+      "notes": "Start from first course",
+      "reasons": [
+        "Action error: TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Continue Learning\").first\n",
+        "Expected text 'Focus Level' not found"
+      ],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/classroom.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "session-replay",
+      "status": "PASS",
+      "expected": "Session Replay",
+      "heading": "Session Replay",
+      "notes": "Dashboard quick action",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/session-replay.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "missions",
+      "status": "PASS",
+      "expected": "My Learning Path",
+      "heading": "My Learning Path",
+      "notes": "Sidebar -> Quest Map",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/missions.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "achievements",
+      "status": "PASS",
+      "expected": "Achievements",
+      "heading": "Achievements",
+      "notes": "Sidebar -> Achievements",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/achievements.png",
+        "console_errors": [
+          {
+            "type": "error",
+            "text": "Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}. true jsx jsx true jsx"
+          }
+        ],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "challenges",
+      "status": "PASS",
+      "expected": "Daily Challenges",
+      "heading": "Daily Challenges",
+      "notes": "Sidebar -> Challenges",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/challenges.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "shop",
+      "status": "PASS",
+      "expected": "Rewards Shop",
+      "heading": "Rewards Shop",
+      "notes": "Sidebar -> Rewards Shop",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/shop.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "social",
+      "status": "PASS",
+      "expected": "Social Hub",
+      "heading": "Social Hub",
+      "notes": "Sidebar -> Social Hub",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/social.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "journal",
+      "status": "PASS",
+      "expected": "Learning Journal",
+      "heading": "Learning Journal",
+      "notes": "Sidebar -> Journal",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/journal.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "minigames",
+      "status": "PASS",
+      "expected": "Mini Games",
+      "heading": "Mini Games Arena",
+      "notes": "Sidebar -> Mini Games",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/minigames.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "analytics",
+      "status": "PASS",
+      "expected": "Personal Analytics",
+      "heading": "Personal Analytics",
+      "notes": "Sidebar -> Analytics",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/analytics.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "emotions",
+      "status": "FAIL",
+      "expected": "Emotion Insights",
+      "heading": "App error",
+      "notes": "Sidebar -> Emotion Insights",
+      "reasons": [
+        "Expected text 'Emotion Insights' not found"
+      ],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/emotions.png",
+        "console_errors": [
+          {
+            "type": "error",
+            "text": "%o\n\n%s\n\n%s\n ReferenceError: AlertCircle is not defined\n    at http://127.0.0.1:5173/@fs/F:/college-project/google-aswin-project-working/client/src/pages/EmotionInsights.jsx:741:49\n    at Array.map (<anonymous>)\n    at EmotionInsights (http://127.0.0.1:5173/@fs/F:/college-project/google-aswin-project-working/client/src/pages/EmotionInsights.jsx:740:119)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:18509:20)\n    at renderWithHooks (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:5654:24)\n    at updateFunctionComponent (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:7475:21)\n    at beginWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:8525:20)\n    at runWithFiberInDEV (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:997:72)\n    at performUnitOfWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:12561:98)\n    at workLoopSync (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:12424:43) The above error occurred in the <EmotionInsights> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
+          },
+          {
+            "type": "error",
+            "text": "App crashed: ReferenceError: AlertCircle is not defined\n    at http://127.0.0.1:5173/@fs/F:/college-project/google-aswin-project-working/client/src/pages/EmotionInsights.jsx:741:49\n    at Array.map (<anonymous>)\n    at EmotionInsights (http://127.0.0.1:5173/@fs/F:/college-project/google-aswin-project-working/client/src/pages/EmotionInsights.jsx:740:119)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:18509:20)\n    at renderWithHooks (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:5654:24)\n    at updateFunctionComponent (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:7475:21)\n    at beginWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:8525:20)\n    at runWithFiberInDEV (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:997:72)\n    at performUnitOfWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:12561:98)\n    at workLoopSync (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=f60843b2:12424:43) {componentStack: \n    at EmotionInsights (http://127.0.0.1:5173/@fs\u2026Boundary (http://127.0.0.1:5173/src/main.jsx:8:5)}"
+          }
+        ],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "learning-plan",
+      "status": "PASS",
+      "expected": "Learning Plan",
+      "heading": "Learning Plan",
+      "notes": "Sidebar -> Learning Plan",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/learning-plan.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "revision-lab",
+      "status": "PASS",
+      "expected": "Revision Lab",
+      "heading": "Revision Lab",
+      "notes": "Sidebar -> Revision Lab",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/revision-lab.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "study-rooms",
+      "status": "PASS",
+      "expected": "Study Rooms",
+      "heading": "Study Rooms",
+      "notes": "Sidebar -> Study Rooms",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/study-rooms.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "certificates",
+      "status": "PASS",
+      "expected": "Certificates",
+      "heading": "Certificates",
+      "notes": "Sidebar -> Certificates",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/certificates.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "creator-application",
+      "status": "PASS",
+      "expected": "Creator Application",
+      "heading": "Creator Application",
+      "notes": "Sidebar -> Become Creator",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/creator-application.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "creator-application-status",
+      "status": "PASS",
+      "expected": "Creator Application Status",
+      "heading": "Creator Application Status",
+      "notes": "Submit creator application",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/creator-application-status.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "profile",
+      "status": "PASS",
+      "expected": "My Profile",
+      "heading": "My Profile",
+      "notes": "Sidebar -> Profile",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/profile.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "leaderboard",
+      "status": "PASS",
+      "expected": "Leaderboard",
+      "heading": "Leaderboard",
+      "notes": "Sidebar -> Leaderboard",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/leaderboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "customer",
+      "page": "settings",
+      "status": "PASS",
+      "expected": "Settings",
+      "heading": "Settings",
+      "notes": "Footer -> Settings and Save",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/customer/settings.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-dashboard",
+      "status": "PASS",
+      "expected": "Creator Dashboard",
+      "heading": "Creator Dashboard",
+      "notes": "Creator home",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-dashboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-upload",
+      "status": "PASS",
+      "expected": "Upload New Course",
+      "heading": "Upload New Course",
+      "notes": "Sidebar -> Upload",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-upload.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-builder",
+      "status": "PASS",
+      "expected": "Creator Builder",
+      "heading": "Creator Builder",
+      "notes": "Sidebar -> Builder",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-builder.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-content",
+      "status": "PASS",
+      "expected": "My Content",
+      "heading": "My Content",
+      "notes": "Sidebar -> My Courses",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-content.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-submissions",
+      "status": "PASS",
+      "expected": "Creator Submissions",
+      "heading": "Creator Submissions",
+      "notes": "Sidebar -> Submissions",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-submissions.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-feedback",
+      "status": "PASS",
+      "expected": "Creator Feedback",
+      "heading": "Creator Feedback",
+      "notes": "Open first feedback",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-feedback.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-application-status",
+      "status": "PASS",
+      "expected": "Creator Application Status",
+      "heading": "Creator Application Status",
+      "notes": "Sidebar -> Application",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-application-status.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "creator-analytics",
+      "status": "PASS",
+      "expected": "Analytics",
+      "heading": "Analytics",
+      "notes": "Sidebar -> Analytics",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/creator-analytics.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "creator",
+      "page": "settings",
+      "status": "PASS",
+      "expected": "Settings",
+      "heading": "Settings",
+      "notes": "Footer -> Settings",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/creator/settings.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-dashboard",
+      "status": "PASS",
+      "expected": "MISSION CONTROL",
+      "heading": "MISSION CONTROL",
+      "notes": "Admin home",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-dashboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-missions",
+      "status": "PASS",
+      "expected": "Mission Builder",
+      "heading": "Mission Builder",
+      "notes": "Sidebar -> Mission Builder",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-missions.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-users",
+      "status": "PASS",
+      "expected": "Admin Users",
+      "heading": "Admin Users",
+      "notes": "Sidebar -> Users",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-users.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-user-detail",
+      "status": "PASS",
+      "expected": "User Management",
+      "heading": "Almost There",
+      "notes": "Open first user detail",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-user-detail.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-creator-apps",
+      "status": "PASS",
+      "expected": "Creator Applications",
+      "heading": "Creator Applications",
+      "notes": "Sidebar -> Creator Apps",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-creator-apps.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-review-queue",
+      "status": "PASS",
+      "expected": "Admin Review Queue",
+      "heading": "Admin Review Queue",
+      "notes": "Sidebar -> Review Queue",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-review-queue.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-moderation",
+      "status": "PASS",
+      "expected": "Admin Moderation",
+      "heading": "Admin Moderation",
+      "notes": "Sidebar -> Moderation",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-moderation.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-events",
+      "status": "PASS",
+      "expected": "Admin Events Manager",
+      "heading": "Admin Events Manager",
+      "notes": "Sidebar -> Events",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-events.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "admin-reports",
+      "status": "FAIL",
+      "expected": "Analytics & Reports",
+      "heading": "Analytics & Reports",
+      "notes": "Sidebar -> Reports",
+      "reasons": [
+        "Expected text 'Analytics & Reports' not found"
+      ],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/admin-reports.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    },
+    {
+      "role": "admin",
+      "page": "settings",
+      "status": "PASS",
+      "expected": "Settings",
+      "heading": "Settings",
+      "notes": "Footer -> Settings",
+      "reasons": [],
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-v2-20260209-150004/screenshots/admin/settings.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      }
+    }
+  ]
+}

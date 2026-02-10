@@ -1,0 +1,522 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cobalt & Ivory Design System */
+    --bg-base: #FDFBF7;
+    --surface-1: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --primary: #0047AB;
+    --primary-hover: #002D62;
+    --primary-light: #4169E1;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --text-primary: #1E293B;
+    --text-muted: #64748B;
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-inter antialiased;
+    background-color: #FDFBF7;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(0, 71, 171, 0.03) 0%, transparent 50%),
+      linear-gradient(rgba(0, 71, 171, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 71, 171, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 60px 60px, 60px 60px;
+    color: #1E293B;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-inter font-semibold tracking-tight text-slate-800;
+  }
+}
+
+@layer components {
+
+  /* Light Mode Game Layer */
+  .game-layer {
+    @apply relative min-h-screen bg-ivory-canvas;
+  }
+
+  /* Glassmorphism Cards - Light Mode */
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-slate-200 shadow-xl shadow-slate-200/50;
+  }
+
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-sm border border-slate-100 shadow-lg shadow-slate-100/50 hover:bg-white/90 transition-all duration-300;
+  }
+
+  /* Cobalt Glows */
+  .glow-text-primary {
+    text-shadow: 0 0 20px rgba(0, 71, 171, 0.3);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px rgba(0, 71, 171, 0.2);
+  }
+
+  /* Gradient Border Bottom - Cobalt */
+  .gradient-border-bottom {
+    position: relative;
+  }
+
+  .gradient-border-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.3;
+  }
+
+  /* Light Mode Grid Overlay */
+  .game-layer::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.015;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 71, 171, 0.5) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(90deg, rgba(0, 71, 171, 0.3) 0 1px, transparent 1px 60px);
+    mix-blend-mode: multiply;
+  }
+
+  .game-layer-content {
+    @apply relative z-10;
+  }
+
+  /* Pixel Font for Game Data */
+  .font-pixel {
+    font-family: 'VT323', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* Card Surfaces - Light */
+  .card-surface {
+    background-color: #FFFFFF;
+    border-radius: 0.75rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 10px 25px -5px rgba(0, 71, 171, 0.08);
+  }
+
+  .card-surface-2 {
+    background-color: #F8FAFC;
+    border-radius: 0.75rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 20px 35px -10px rgba(0, 71, 171, 0.1);
+  }
+
+  /* HUD Elements - Light Mode */
+  .hud-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium;
+  }
+
+  .hud-badge-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #D97706;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .hud-badge-success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  /* Progress Bar - Cobalt */
+  .progress-bar {
+    height: 0.5rem;
+    background-color: #E2E8F0;
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0047AB, #4169E1);
+    border-radius: 9999px;
+    transition: all 0.5s ease-out;
+  }
+
+  /* Cockpit Brackets - Cobalt */
+  .cockpit-frame {
+    @apply relative;
+  }
+
+  .cockpit-frame::before,
+  .cockpit-frame::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: #0047AB;
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .cockpit-frame::before {
+    top: -2px;
+    left: -2px;
+    border-width: 2px 0 0 2px;
+  }
+
+  .cockpit-frame::after {
+    bottom: -2px;
+    right: -2px;
+    border-width: 0 2px 2px 0;
+  }
+
+  /* Scanner Animation - Cobalt */
+  .scanner-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0.25rem;
+    background: linear-gradient(to bottom, rgba(0, 71, 171, 0.4), transparent);
+    pointer-events: none;
+    animation: scan 3s linear infinite;
+  }
+
+  /* Quest Map Nodes - Cobalt */
+  .quest-node {
+    @apply relative w-4 h-4 rounded-full border-2 transition-all duration-300;
+  }
+
+  .quest-node-locked {
+    background-color: #E2E8F0;
+    border-color: #94A3B8;
+  }
+
+  .quest-node-available {
+    background-color: #0047AB;
+    border-color: #0047AB;
+    box-shadow: 0 0 15px rgba(0, 71, 171, 0.4);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .quest-node-completed {
+    background-color: #10B981;
+    border-color: #10B981;
+  }
+
+  /* Toast Notification - Light */
+  .toast-reward {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 50;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0, 71, 171, 0.2);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 71, 171, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 15px rgba(0, 71, 171, 0.2);
+    }
+
+    to {
+      box-shadow: 0 0 25px rgba(0, 71, 171, 0.5);
+    }
+  }
+
+  @keyframes scan {
+    0% {
+      transform: translateY(0);
+    }
+
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-scan {
+    animation: scan 3s linear infinite;
+  }
+
+  .delay-1000 {
+    animation-delay: 1s;
+  }
+
+  /* Interactive Elements */
+  .interactive {
+    @apply cursor-pointer transition-all duration-200;
+  }
+
+  .interactive:hover {
+    opacity: 0.9;
+  }
+
+  /* Button Press Animation */
+  @keyframes button-press {
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(0.95);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .interactive:active {
+    animation: button-press 0.15s ease-out;
+  }
+
+  /* Shimmer Animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(0, 71, 171, 0.05) 50%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Rainbow Glow Animation */
+  @keyframes rainbow-glow {
+    0% {
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+    }
+
+    16.66% {
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+    }
+
+    33.33% {
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    }
+
+    50% {
+      box-shadow: 0 0 15px rgba(0, 71, 171, 0.5);
+    }
+
+    66.66% {
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+    }
+
+    83.33% {
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+    }
+
+    100% {
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+    }
+  }
+
+  .animate-rainbow-glow {
+    animation: rainbow-glow 6s linear infinite;
+  }
+
+  /* Rainbow Border Animation */
+  @keyframes rainbow-border {
+    0% {
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+
+    50% {
+      border-color: rgba(0, 71, 171, 0.6);
+    }
+
+    100% {
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+  }
+
+  .animate-rainbow-border {
+    animation: rainbow-border 6s linear infinite;
+  }
+
+  /* Bounce In Animation */
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+
+    50% {
+      transform: scale(1.1);
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 0.5s ease-out;
+  }
+
+  /* Float Animation */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* 3D Tilt Base Class */
+  .tilt-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+
+    .scanner-line,
+    .quest-node-available,
+    .progress-bar-fill {
+      animation: none;
+    }
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(0, 71, 171, 0.3);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom Scrollbar - Cobalt Theme */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #F1F5F9;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 71, 171, 0.3);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 71, 171, 0.5);
+  }
+
+  /* Sidebar Scrollbar - subtle, dark-theme friendly */
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 9999px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.7);
+  }
+}

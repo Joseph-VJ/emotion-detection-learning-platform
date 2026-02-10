@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduQuest Zenith Creator Insights Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "cobalt": {
+                            DEFAULT: "#0047AB", // Cobalt Blue
+                            dark: "#002D62",    // Deep Cobalt
+                            light: "#4169E1",   // Royal Blueish
+                            subtle: "rgba(0, 71, 171, 0.05)"
+                        },
+                        "ivory": {
+                            DEFAULT: "#FFFFF0",
+                            canvas: "#FDFBF7",
+                            surface: "#FFFFFF"
+                        },
+                        "emerald": {
+                            soft: "#34D399",
+                            action: "#10B981"
+                        },
+                        "slate": {
+                            800: "#1e293b",
+                            900: "#0f172a"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 45, 98, 0.1)',
+                        'card': '0 2px 10px rgba(0, 71, 171, 0.05)',
+                        'glow': '0 0 20px rgba(0, 71, 171, 0.15)'
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0047AB;
+        }
+        body {
+            background-color: #FDFBF7;
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 71, 171, 0.15);
+            box-shadow: 0 4px 20px -5px rgba(0, 45, 98, 0.05);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(0, 71, 171, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -5px rgba(0, 45, 98, 0.1);
+        }
+        .sidebar-bg {
+            background: linear-gradient(180deg, #00308F 0%, #002D62 100%);
+            box-shadow: 4px 0 24px rgba(0, 45, 98, 0.15);
+        }
+        .chart-gradient {
+            fill: url(#chartGradient);
+        }
+        .chart-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2s ease-out forwards;
+        }
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+</head>
+<body class="font-display overflow-hidden selection:bg-cobalt-light selection:text-white h-screen w-full relative">
+<div class="fixed inset-0 z-[-1] bg-[#FDFBF7]"></div>
+<div class="fixed top-[-10%] right-[-5%] w-[600px] h-[600px] bg-cobalt-light/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-emerald-soft/10 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="relative flex h-full w-full overflow-hidden">
+<aside class="hidden md:flex flex-col w-[90px] lg:w-[100px] h-[calc(100vh-2rem)] m-4 rounded-[24px] sidebar-bg z-20 items-center py-8 gap-8 shrink-0 relative text-white">
+<div class="flex flex-col items-center gap-2 mb-4 cursor-pointer group">
+<div class="size-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20 group-hover:bg-emerald-action transition-all duration-300">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">school</span>
+</div>
+</div>
+<nav class="flex flex-col gap-6 w-full px-4 flex-1 items-center justify-center">
+<div class="relative group flex items-center justify-center size-12 rounded-xl bg-white text-cobalt-dark shadow-lg cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined filled">dashboard</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Insights</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">video_library</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">My Courses</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">cloud_upload</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Uploads</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">payments</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Earnings</div>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-6 items-center w-full px-4">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">support_agent</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Support</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-emerald-action shadow-md" data-alt="Creator profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx2eR7ifynJ2KDqyMCJrA3_5I6hgCIfQP6mALX_1jzZGzDz9S6nEehWMJmGzKtOKqXIg5bN10Tm_L5LGQBT9wvQueJiWNPJ3jE5sOcosknILXyNXaDk4c_g2YemM-o578pRhb3jmaxu3ZBmNWjGWjPpgwcrCRE13jKd6ZDwy7O_CAK_ria1-XOB6EThB0oteRyznf9NmZx5GKmi9xSy6u9re7K32wM7QXA5x3hQ8zcZvoXjHtuuua6_tYYQk0HxFAnurGFltsUoBK4');"></div>
+</div>
+</aside>
+<main class="flex-1 h-full overflow-y-auto relative z-10 p-6 md:p-8 scroll-smooth">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-6 pb-20">
+<header class="flex items-center justify-between w-full py-2 mb-2">
+<div class="flex items-center gap-3 pl-2">
+<span class="text-slate-400 font-medium tracking-wide text-sm">Dashboard</span>
+<span class="text-slate-300 text-xs material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span class="text-cobalt-dark font-semibold tracking-wide text-sm">Creator Insights</span>
+</div>
+<div class="flex items-center gap-4 pr-2">
+<div class="hidden sm:flex items-center gap-3 px-4 py-2 rounded-full bg-white h-11 group focus-within:ring-2 ring-cobalt-DEFAULT/20 transition-all border border-cobalt-subtle shadow-sm">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+<input class="bg-transparent border-none text-sm text-slate-700 placeholder-slate-400 focus:ring-0 w-48 md:w-64" placeholder="Search analytics..." type="text"/>
+<div class="flex items-center gap-1 opacity-50">
+<span class="px-1.5 py-0.5 rounded bg-gray-50 text-[10px] text-gray-400 font-mono border border-gray-100">⌘</span>
+<span class="px-1.5 py-0.5 rounded bg-gray-50 text-[10px] text-gray-400 font-mono border border-gray-100">K</span>
+</div>
+</div>
+<button class="size-11 rounded-full bg-white flex items-center justify-center text-cobalt-dark hover:bg-cobalt-subtle transition-colors relative border border-cobalt-subtle shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-3 right-3.5 size-2 rounded-full bg-emerald-action border border-white"></span>
+</button>
+</div>
+</header>
+<section class="glass-card rounded-[32px] p-8 md:p-10 relative overflow-hidden group shadow-lg shadow-cobalt-dark/5 min-h-[400px]">
+<div class="flex items-start justify-between mb-8 relative z-10">
+<div>
+<h1 class="text-2xl md:text-3xl font-light text-slate-800 tracking-tight">Engagement Overview</h1>
+<p class="text-slate-500 mt-2 font-light">Performance metrics for <span class="font-medium text-cobalt-DEFAULT">Advanced Algorithms</span> across 14,203 active students.</p>
+</div>
+<div class="flex gap-2 p-1 bg-slate-50 border border-slate-100 rounded-lg">
+<button class="px-4 py-2 bg-white shadow-sm border border-slate-200 rounded-md text-sm font-medium text-cobalt-dark">Watch Time</button>
+<button class="px-4 py-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-md text-sm transition-colors">Drop-off Rate</button>
+</div>
+</div>
+<div class="w-full h-[300px] relative z-10">
+<svg class="w-full h-full overflow-visible" viewBox="0 0 1000 300">
+<defs>
+<linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0047AB" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#0047AB" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="250" y2="250"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="190" y2="190"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="130" y2="130"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="70" y2="70"></line>
+<text fill="#94a3b8" font-family="Inter" font-size="12" text-anchor="end" x="-10" y="255">0h</text>
+<text fill="#94a3b8" font-family="Inter" font-size="12" text-anchor="end" x="-10" y="135">50k</text>
+<text fill="#94a3b8" font-family="Inter" font-size="12" text-anchor="end" x="-10" y="75">100k</text>
+<path class="chart-line" d="M0,250 C100,240 150,150 250,160 C350,170 400,100 500,80 C600,60 650,120 750,100 C850,80 900,40 1000,60" fill="none" stroke="#0047AB" stroke-linecap="round" stroke-width="3"></path>
+<path class="chart-gradient opacity-0 animate-[fadeIn_2s_ease-out_forwards]" d="M0,250 C100,240 150,150 250,160 C350,170 400,100 500,80 C600,60 650,120 750,100 C850,80 900,40 1000,60 V300 H0 Z"></path>
+<circle class="cursor-pointer hover:r-6 transition-all" cx="500" cy="80" fill="white" r="4" stroke="#0047AB" stroke-width="2"></circle>
+<rect fill="#002D62" height="24" rx="4" width="60" x="470" y="35"></rect>
+<text fill="white" font-size="11" font-weight="bold" text-anchor="middle" x="500" y="52">Peak</text>
+<path d="M0,100 C150,110 300,200 500,210 C700,220 850,240 1000,250" fill="none" stroke="#cbd5e1" stroke-dasharray="6,6" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<div class="flex justify-between mt-2 text-xs text-slate-400 font-mono px-0">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="glass-card glass-card-hover rounded-2xl p-6 md:p-8 flex flex-col justify-between h-full group">
+<div class="flex items-center justify-between mb-4">
+<div class="size-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+<span class="material-symbols-outlined">monetization_on</span>
+</div>
+<span class="text-xs font-bold text-cobalt-dark/60 uppercase tracking-widest bg-cobalt-subtle px-2 py-1 rounded">Monthly</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl md:text-5xl font-light text-slate-800 tracking-tight">$12,450</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="flex items-center text-xs font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 18.2%
+                                </span>
+<span class="text-xs text-slate-400">vs last month</span>
+</div>
+</div>
+<div class="h-16 mt-6 w-full opacity-50">
+<div class="flex items-end justify-between h-full gap-1">
+<div class="w-full bg-emerald-200 h-[40%] rounded-t-sm"></div>
+<div class="w-full bg-emerald-200 h-[60%] rounded-t-sm"></div>
+<div class="w-full bg-emerald-200 h-[50%] rounded-t-sm"></div>
+<div class="w-full bg-emerald-200 h-[70%] rounded-t-sm"></div>
+<div class="w-full bg-emerald-200 h-[55%] rounded-t-sm"></div>
+<div class="w-full bg-emerald-action h-[85%] rounded-t-sm"></div>
+<div class="w-full bg-emerald-200 h-[65%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<div class="glass-card glass-card-hover rounded-2xl p-6 md:p-8 flex flex-col h-full">
+<div class="flex items-center justify-between mb-6">
+<div class="size-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center border border-amber-100">
+<span class="material-symbols-outlined">star</span>
+</div>
+<span class="text-xs font-bold text-cobalt-dark/60 uppercase tracking-widest">Student Rating</span>
+</div>
+<div class="flex items-end gap-3 mb-6">
+<span class="text-5xl font-light text-slate-800 tracking-tight">4.9</span>
+<span class="text-sm text-slate-400 mb-1.5">/ 5.0</span>
+<span class="text-xs text-slate-400 mb-1.5 ml-auto">1,204 Reviews</span>
+</div>
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono text-slate-400 w-3">5</span>
+<div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+<div class="h-full bg-cobalt-DEFAULT w-[88%]"></div>
+</div>
+<span class="text-xs font-mono text-slate-400 w-6 text-right">88%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono text-slate-400 w-3">4</span>
+<div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+<div class="h-full bg-cobalt-light w-[8%]"></div>
+</div>
+<span class="text-xs font-mono text-slate-400 w-6 text-right">8%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono text-slate-400 w-3">3</span>
+<div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+<div class="h-full bg-slate-200 w-[2%]"></div>
+</div>
+<span class="text-xs font-mono text-slate-400 w-6 text-right">2%</span>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-6 md:p-8 flex flex-col h-full relative overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-semibold text-slate-700">Recent Comments</h3>
+<a class="text-xs text-cobalt-DEFAULT font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto max-h-[250px] pr-2 scrollbar-thin">
+<div class="p-3 rounded-xl bg-white/50 border border-white/60 hover:border-cobalt-subtle transition-all cursor-pointer">
+<div class="flex items-center gap-2 mb-2">
+<div class="size-6 rounded-full bg-slate-200 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0nyQwqKLUU0Lp7tGQCiWtJSFKy5jmUZPQHaKFY_SPHqksRSrQFAfRWDzookh7zIAOA_DsDmd-LlkO5PRirjMP3DLRlmAYZK2qzwgmRqrPhbJNFmaEBBhFVpPTtmXSBiEAG4WupRLv7U7pHDyxLJxI7k6IUi0cIVmC4kazGOfnKdlyyOmhbZV_A6x8431tbonwn252s5tRJvwYdSzGU54fgg5i2YwX6mz87ycrBJrfbCPuVsr5wMg5d9-xKDkd95hf5t1Np-eGqkrc')"></div>
+<span class="text-xs font-bold text-slate-700">Sarah J.</span>
+<span class="text-[10px] text-slate-400 ml-auto">2h ago</span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">"The explanation on Red-Black trees was finally what made it click for me. Excellent visuals!"</p>
+</div>
+<div class="p-3 rounded-xl bg-white/50 border border-white/60 hover:border-cobalt-subtle transition-all cursor-pointer">
+<div class="flex items-center gap-2 mb-2">
+<div class="size-6 rounded-full bg-cobalt-light text-white flex items-center justify-center text-[10px] font-bold">M</div>
+<span class="text-xs font-bold text-slate-700">Mike R.</span>
+<span class="text-[10px] text-slate-400 ml-auto">5h ago</span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">"Could you please expand on the Time Complexity section in the next module?"</p>
+</div>
+<div class="p-3 rounded-xl bg-white/50 border border-white/60 hover:border-cobalt-subtle transition-all cursor-pointer">
+<div class="flex items-center gap-2 mb-2">
+<div class="size-6 rounded-full bg-slate-200 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_Dv5SSGCbaCNMWExCqPTXV-LdXck0yYIC8sn3thq9Q1cNhK58dpb6bIEEBlQkmWPAJrAV5l4D2mIA9fg9QlhUCz6052UHnC41yzgVZxX0a6qUKuPQ8xhWI-rBVBLhJ-hcfGLV-2whXJpxFR4I0p2HoE9hi02bdRG2l4pXQJh11bAXqTG_u0duCH6_GjlpwcJrwSE2cl7IOXJdPdH-QLQffC67cXdcd0k1ebdXxmrNuxkvPJBNI-t0ekcjE92nHLV2Uhid2W9yTvt7')"></div>
+<span class="text-xs font-bold text-slate-700">Davina K.</span>
+<span class="text-[10px] text-slate-400 ml-auto">1d ago</span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">"Loving the cobalt theme update! Also, great course content as always."</p>
+</div>
+</div>
+</div>
+</div>
+<section class="glass-card rounded-2xl p-8">
+<h2 class="text-lg font-light text-slate-800 mb-6 border-b border-gray-100 pb-4 flex items-center justify-between">
+                        Approved Courses
+                        <span class="material-symbols-outlined text-slate-300">verified</span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-4 p-4 rounded-xl hover:bg-cobalt-subtle/50 transition-colors cursor-pointer group border border-transparent hover:border-cobalt-subtle bg-white/40">
+<div class="w-20 h-14 rounded-lg bg-cover bg-center shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0nyQwqKLUU0Lp7tGQCiWtJSFKy5jmUZPQHaKFY_SPHqksRSrQFAfRWDzookh7zIAOA_DsDmd-LlkO5PRirjMP3DLRlmAYZK2qzwgmRqrPhbJNFmaEBBhFVpPTtmXSBiEAG4WupRLv7U7pHDyxLJxI7k6IUi0cIVmC4kazGOfnKdlyyOmhbZV_A6x8431tbonwn252s5tRJvwYdSzGU54fgg5i2YwX6mz87ycrBJrfbCPuVsr5wMg5d9-xKDkd95hf5t1Np-eGqkrc');"></div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex justify-between items-start">
+<span class="text-sm font-semibold text-slate-700 group-hover:text-cobalt-dark">Scale Architecture</span>
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Live</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">visibility</span> 12k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">star</span> 4.9</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-cobalt-DEFAULT transition-colors">analytics</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl hover:bg-cobalt-subtle/50 transition-colors cursor-pointer group border border-transparent hover:border-cobalt-subtle bg-white/40">
+<div class="w-20 h-14 rounded-lg bg-cover bg-center shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_Dv5SSGCbaCNMWExCqPTXV-LdXck0yYIC8sn3thq9Q1cNhK58dpb6bIEEBlQkmWPAJrAV5l4D2mIA9fg9QlhUCz6052UHnC41yzgVZxX0a6qUKuPQ8xhWI-rBVBLhJ-hcfGLV-2whXJpxFR4I0p2HoE9hi02bdRG2l4pXQJh11bAXqTG_u0duCH6_GjlpwcJrwSE2cl7IOXJdPdH-QLQffC67cXdcd0k1ebdXxmrNuxkvPJBNI-t0ekcjE92nHLV2Uhid2W9yTvt7');"></div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex justify-between items-start">
+<span class="text-sm font-semibold text-slate-700 group-hover:text-cobalt-dark">React Patterns</span>
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Live</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">visibility</span> 8.5k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">star</span> 4.8</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-cobalt-DEFAULT transition-colors">analytics</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,27 @@
+# EduQuest AI Service Dependencies (Optimized for Low-End Laptops)
+
+# Web Framework
+Flask>=2.3.0
+flask-cors>=4.0.0
+
+# Computer Vision & Face Detection
+opencv-python-headless>=4.8.0  # Headless = no GUI overhead
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# Fast Face Detection (CRITICAL for performance)
+mediapipe>=0.10.11  # 30+ FPS on low-end laptops
+
+# Deep Learning (Optional - install only on powerful systems)
+deepface>=0.0.79
+tf-keras>=2.15.0  # Lighter than full tensorflow
+
+# Utilities
+uuid>=1.30
+
+# INSTALLATION ORDER (Important for low-RAM systems):
+# 1. pip install numpy opencv-python-headless mediapipe
+# 2. pip install tf-keras deepface flask flask-cors
+# 
+# For 4GB RAM laptops: Skip deepface, use JavaScript detection in frontend
+

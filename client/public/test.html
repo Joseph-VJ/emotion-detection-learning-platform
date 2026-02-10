@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Page</title>
+    <style>
+        body {
+            background: #10141d;
+            color: #e2e8f0;
+            font-family: system-ui;
+            padding: 40px;
+        }
+        .box {
+            background: #1e222f;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>✅ Static HTML Test Page</h1>
+        <p>If you can see this, the server is working!</p>
+        <p>Current time: <span id="time"></span></p>
+        
+        <h2>Diagnostic Info:</h2>
+        <ul>
+            <li>Server: Vite dev server is responding</li>
+            <li>Browser: Can render HTML</li>
+            <li>Styles: CSS is loading</li>
+            <li>JavaScript: <span id="js-test">❌ Not running</span></li>
+        </ul>
+    </div>
+    
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleTimeString();
+        document.getElementById('js-test').textContent = '✅ Running';
+        console.log('✅ Test page JavaScript executed successfully');
+    </script>
+</body>
+</html>

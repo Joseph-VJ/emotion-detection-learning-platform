@@ -1,0 +1,775 @@
+{
+  "summary": {
+    "generatedAt": "2026-02-09T14:49:49.323788",
+    "total": 43,
+    "pass": 2,
+    "fail": 41
+  },
+  "results": [
+    {
+      "role": "customer",
+      "page": "dashboard",
+      "status": "PASS",
+      "expected": "Welcome back",
+      "heading": "Welcome back, Demo Student.",
+      "notes": "Post-login home",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/dashboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": []
+    },
+    {
+      "role": "customer",
+      "page": "catalog",
+      "status": "FAIL",
+      "expected": "Course Catalog",
+      "heading": "Course Catalog",
+      "notes": "Sidebar -> Courses",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/catalog.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "course-detail",
+      "status": "FAIL",
+      "expected": "About This Course",
+      "heading": "",
+      "notes": "Open first course card",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/course-detail.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.click: Target crashed \nCall log:\n  - waiting for locator(\"button:has(h4)\").first\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "classroom",
+      "status": "FAIL",
+      "expected": "Focus Level",
+      "heading": "",
+      "notes": "Start from course detail",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/classroom.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.click: Target crashed \nCall log:\n  - waiting for get_by_role(\"button\", name=re.compile(r\"Start Course|Continue Learning|Start Learning\", re.IGNORECASE)).first\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "dashboard-from-classroom",
+      "status": "FAIL",
+      "expected": "Welcome back",
+      "heading": "",
+      "notes": "Sidebar -> Overview",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/dashboard-from-classroom.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Overview\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "session-replay",
+      "status": "FAIL",
+      "expected": "Session Replay",
+      "heading": "",
+      "notes": "Dashboard quick action",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/session-replay.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.click: Target crashed \nCall log:\n  - waiting for get_by_role(\"button\", name=\"Session Replay\").first\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "missions",
+      "status": "FAIL",
+      "expected": "My Learning Path",
+      "heading": "",
+      "notes": "Sidebar -> Quest Map",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/missions.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Quest Map\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "achievements",
+      "status": "FAIL",
+      "expected": "Achievements",
+      "heading": "",
+      "notes": "Sidebar -> Achievements",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/achievements.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Achievements\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "challenges",
+      "status": "FAIL",
+      "expected": "Daily Challenges",
+      "heading": "",
+      "notes": "Sidebar -> Challenges",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/challenges.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Challenges\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "shop",
+      "status": "FAIL",
+      "expected": "Rewards Shop",
+      "heading": "",
+      "notes": "Sidebar -> Rewards Shop",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/shop.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Rewards Shop\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "social",
+      "status": "FAIL",
+      "expected": "Social Hub",
+      "heading": "",
+      "notes": "Sidebar -> Social Hub",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/social.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Social Hub\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "journal",
+      "status": "FAIL",
+      "expected": "Learning Journal",
+      "heading": "",
+      "notes": "Sidebar -> Journal",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/journal.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Journal\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "minigames",
+      "status": "FAIL",
+      "expected": "Mini Games",
+      "heading": "",
+      "notes": "Sidebar -> Mini Games",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/minigames.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Mini Games\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "analytics",
+      "status": "FAIL",
+      "expected": "Personal Analytics",
+      "heading": "",
+      "notes": "Sidebar -> Analytics",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/analytics.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Analytics\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "emotions",
+      "status": "FAIL",
+      "expected": "Emotion Insights",
+      "heading": "",
+      "notes": "Sidebar -> Emotion Insights",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/emotions.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Emotion Insights\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "learning-plan",
+      "status": "FAIL",
+      "expected": "Learning Plan",
+      "heading": "",
+      "notes": "Sidebar -> Learning Plan",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/learning-plan.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Learning Plan\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "revision-lab",
+      "status": "FAIL",
+      "expected": "Revision Lab",
+      "heading": "",
+      "notes": "Sidebar -> Revision Lab",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/revision-lab.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Revision Lab\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "study-rooms",
+      "status": "FAIL",
+      "expected": "Study Rooms",
+      "heading": "",
+      "notes": "Sidebar -> Study Rooms",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/study-rooms.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Study Rooms\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "certificates",
+      "status": "FAIL",
+      "expected": "Certificates",
+      "heading": "",
+      "notes": "Sidebar -> Certificates",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/certificates.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Certificates\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "creator-application",
+      "status": "FAIL",
+      "expected": "Creator Application",
+      "heading": "",
+      "notes": "Sidebar -> Become Creator",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/creator-application.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Become Creator\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "creator-application-status",
+      "status": "FAIL",
+      "expected": "Creator Application Status",
+      "heading": "",
+      "notes": "Submit creator application form",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/creator-application-status.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.fill: Target crashed \nCall log:\n  - waiting for locator(\"input[type=\\\"url\\\"]\").first\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "profile",
+      "status": "FAIL",
+      "expected": "My Profile",
+      "heading": "",
+      "notes": "Sidebar -> Profile",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/profile.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Profile\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "leaderboard",
+      "status": "FAIL",
+      "expected": "Leaderboard",
+      "heading": "",
+      "notes": "Sidebar -> Leaderboard",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/leaderboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Leaderboard\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "customer",
+      "page": "settings",
+      "status": "FAIL",
+      "expected": "Settings",
+      "heading": "",
+      "notes": "Footer -> Settings + Save",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/customer/settings.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside > div.mt-auto > div\").filter(has_text=\"Settings\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "creator-dashboard",
+      "status": "PASS",
+      "expected": "Creator Dashboard",
+      "heading": "Creator Dashboard",
+      "notes": "Post-login home",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-dashboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": []
+    },
+    {
+      "role": "creator",
+      "page": "creator-upload",
+      "status": "FAIL",
+      "expected": "Upload New Course",
+      "heading": "Upload New Course",
+      "notes": "Sidebar -> Upload",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-upload.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "creator-builder",
+      "status": "FAIL",
+      "expected": "Creator Builder",
+      "heading": "",
+      "notes": "Sidebar -> Builder",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-builder.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Builder\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "creator-content",
+      "status": "FAIL",
+      "expected": "My Content",
+      "heading": "",
+      "notes": "Sidebar -> My Courses",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-content.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"My Courses\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "creator-submissions",
+      "status": "FAIL",
+      "expected": "Creator Submissions",
+      "heading": "",
+      "notes": "Sidebar -> Submissions",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-submissions.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Submissions\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "creator-feedback",
+      "status": "FAIL",
+      "expected": "Creator Feedback",
+      "heading": "",
+      "notes": "Open feedback from first submission",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-feedback.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.click: Target crashed \nCall log:\n  - waiting for get_by_role(\"button\", name=\"Feedback\").first\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "creator-application-status",
+      "status": "FAIL",
+      "expected": "Creator Application Status",
+      "heading": "",
+      "notes": "Sidebar -> Application",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-application-status.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Application\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "creator-analytics",
+      "status": "FAIL",
+      "expected": "Analytics",
+      "heading": "",
+      "notes": "Sidebar -> Analytics",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/creator-analytics.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Analytics\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "creator",
+      "page": "settings",
+      "status": "FAIL",
+      "expected": "Settings",
+      "heading": "",
+      "notes": "Footer -> Settings",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/creator/settings.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside > div.mt-auto > div\").filter(has_text=\"Settings\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-dashboard",
+      "status": "FAIL",
+      "expected": "MISSION CONTROL",
+      "heading": "MISSION CONTROL",
+      "notes": "Post-login home",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-dashboard.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-missions",
+      "status": "FAIL",
+      "expected": "Mission Builder",
+      "heading": "",
+      "notes": "Sidebar -> Mission Builder",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-missions.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Mission Builder\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-users",
+      "status": "FAIL",
+      "expected": "Admin Users",
+      "heading": "",
+      "notes": "Sidebar -> Users",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-users.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Users\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-user-detail",
+      "status": "FAIL",
+      "expected": "User Management",
+      "heading": "",
+      "notes": "Open first user detail",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-user-detail.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.click: Target crashed \nCall log:\n  - waiting for get_by_role(\"button\", name=\"Open\").first\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-creator-apps",
+      "status": "FAIL",
+      "expected": "Creator Applications",
+      "heading": "",
+      "notes": "Sidebar -> Creator Apps",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-creator-apps.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Creator Apps\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-review-queue",
+      "status": "FAIL",
+      "expected": "Admin Review Queue",
+      "heading": "",
+      "notes": "Sidebar -> Review Queue",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-review-queue.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Review Queue\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-moderation",
+      "status": "FAIL",
+      "expected": "Admin Moderation",
+      "heading": "",
+      "notes": "Sidebar -> Moderation",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-moderation.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Moderation\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-events",
+      "status": "FAIL",
+      "expected": "Admin Events Manager",
+      "heading": "",
+      "notes": "Sidebar -> Events",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-events.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Events\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "admin-reports",
+      "status": "FAIL",
+      "expected": "Analytics & Reports",
+      "heading": "",
+      "notes": "Sidebar -> Reports",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/admin-reports.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside nav > div\").filter(has_text=\"Reports\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    },
+    {
+      "role": "admin",
+      "page": "settings",
+      "status": "FAIL",
+      "expected": "Settings",
+      "heading": "",
+      "notes": "Footer -> Settings",
+      "evidence": {
+        "screenshot": "reports/ui-walkthrough-20260209-144926/screenshots/admin/settings.png",
+        "console_errors": [],
+        "page_errors": [],
+        "api_failures": []
+      },
+      "reasons": [
+        "Action error: Error: Locator.wait_for: Target crashed \nCall log:\n  - waiting for locator(\"aside > div.mt-auto > div\").filter(has_text=\"Settings\").first to be visible\n",
+        "Screenshot failed: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ]
+    }
+  ]
+}

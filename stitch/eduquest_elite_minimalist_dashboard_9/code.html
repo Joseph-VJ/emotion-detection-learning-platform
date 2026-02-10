@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduQuest Zenith Admin User Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "cobalt": {
+                        DEFAULT: "#0047AB", // Cobalt Blue
+                        dark: "#002D62",    // Deep Cobalt
+                        light: "#4169E1",   // Royal Blueish
+                        subtle: "rgba(0, 71, 171, 0.05)",
+                        border: "rgba(0, 71, 171, 0.15)"
+                    },
+                    "ivory": {
+                        DEFAULT: "#FFFFF0",
+                        canvas: "#FDFBF7",
+                        surface: "#FFFFFF"
+                    },
+                    "emerald": {
+                        soft: "#34D399",
+                        action: "#10B981"
+                    },
+                    "slate": {
+                        800: "#1e293b",
+                        900: "#0f172a"
+                    }
+                },
+                fontFamily: {
+                    "display": ["Inter", "sans-serif"]
+                },
+                boxShadow: {
+                    'glass': '0 8px 32px 0 rgba(0, 45, 98, 0.1)',
+                    'card': '0 2px 10px rgba(0, 71, 171, 0.05)',
+                    'glow': '0 0 20px rgba(65, 105, 225, 0.15)'
+                }
+            },
+        },
+    }
+</script>
+<style>
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #0047AB;
+    }
+    body {
+        background-color: #FDFBF7;
+        color: #1e293b;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 71, 171, 0.15);
+        box-shadow: 0 4px 20px -5px rgba(0, 45, 98, 0.05);
+    }
+    .glass-card-hover:hover {
+        border-color: rgba(0, 71, 171, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -5px rgba(0, 45, 98, 0.1);
+    }
+    .sidebar-bg {
+        background: linear-gradient(180deg, #00308F 0%, #002D62 100%);
+        box-shadow: 4px 0 24px rgba(0, 45, 98, 0.15);
+    }
+    .bento-card {
+        background: white;
+        border: 1px solid rgba(0, 71, 171, 0.1);
+        box-shadow: 0 2px 12px rgba(0, 45, 98, 0.03);
+        transition: all 0.3s ease;
+    }
+    .bento-card:hover {
+        box-shadow: 0 8px 24px rgba(0, 45, 98, 0.08);
+        border-color: rgba(0, 71, 171, 0.25);
+    }
+</style>
+</head>
+<body class="font-display overflow-hidden selection:bg-cobalt-light selection:text-white h-screen w-full relative">
+<div class="fixed inset-0 z-[-1] bg-[#FDFBF7]"></div>
+<div class="fixed top-[-10%] right-[-5%] w-[800px] h-[800px] bg-cobalt-light/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-emerald-soft/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="relative flex h-full w-full overflow-hidden">
+<aside class="hidden md:flex flex-col w-[90px] lg:w-[100px] h-[calc(100vh-2rem)] m-4 rounded-[24px] sidebar-bg z-20 items-center py-8 gap-8 shrink-0 relative text-white">
+<div class="flex flex-col items-center gap-2 mb-4 cursor-pointer group">
+<div class="size-12 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20 group-hover:bg-emerald-action transition-all duration-300 shadow-glow">
+<span class="material-symbols-outlined text-white" style="font-size: 26px;">school</span>
+</div>
+</div>
+<nav class="flex flex-col gap-6 w-full px-4 flex-1 items-center justify-center">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">dashboard</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Dashboard</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl bg-white text-cobalt-dark shadow-lg cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined filled">admin_panel_settings</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">User Management</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">payments</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Financials</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">monitoring</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Analytics</div>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-6 items-center w-full px-4">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-emerald-action shadow-md cursor-pointer hover:scale-105 transition-transform" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx2eR7ifynJ2KDqyMCJrA3_5I6hgCIfQP6mALX_1jzZGzDz9S6nEehWMJmGzKtOKqXIg5bN10Tm_L5LGQBT9wvQueJiWNPJ3jE5sOcosknILXyNXaDk4c_g2YemM-o578pRhb3jmaxu3ZBmNWjGWjPpgwcrCRE13jKd6ZDwy7O_CAK_ria1-XOB6EThB0oteRyznf9NmZx5GKmi9xSy6u9re7K32wM7QXA5x3hQ8zcZvoXjHtuuua6_tYYQk0HxFAnurGFltsUoBK4');"></div>
+</div>
+</aside>
+<main class="flex-1 h-full overflow-y-auto relative z-10 p-4 md:p-6 lg:p-8 scroll-smooth">
+<div class="max-w-[1600px] mx-auto flex flex-col gap-8 pb-20">
+<header class="flex items-center justify-between w-full py-2 mb-2">
+<div class="flex items-center gap-3 pl-2">
+<span class="text-slate-400 font-medium tracking-wide text-sm">Admin Portal</span>
+<span class="text-slate-300 text-xs material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span class="text-cobalt-dark font-semibold tracking-wide text-sm">User Management</span>
+</div>
+<div class="flex items-center gap-4 pr-2">
+<div class="hidden sm:flex items-center gap-3 px-4 py-2 rounded-full bg-white h-11 group focus-within:ring-2 ring-cobalt-DEFAULT/20 transition-all border border-cobalt-subtle shadow-sm">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+<input class="bg-transparent border-none text-sm text-slate-700 placeholder-slate-400 focus:ring-0 w-48 md:w-64" placeholder="Search global database..." type="text"/>
+<div class="flex items-center gap-1 opacity-50">
+<span class="px-1.5 py-0.5 rounded bg-gray-50 text-[10px] text-gray-400 font-mono border border-gray-100">⌘</span>
+<span class="px-1.5 py-0.5 rounded bg-gray-50 text-[10px] text-gray-400 font-mono border border-gray-100">K</span>
+</div>
+</div>
+<button class="size-11 rounded-full bg-white flex items-center justify-center text-cobalt-dark hover:bg-cobalt-subtle transition-colors relative border border-cobalt-subtle shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-3 right-3.5 size-2 rounded-full bg-emerald-action border border-white"></span>
+</button>
+</div>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bento-card p-6 rounded-[24px] flex flex-col justify-between h-[160px] relative overflow-hidden group">
+<div class="absolute right-[-20px] top-[-20px] size-24 bg-cobalt-subtle rounded-full blur-2xl group-hover:bg-cobalt-light/10 transition-colors"></div>
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Total Active Users</span>
+<h2 class="text-4xl font-light text-slate-800 tracking-tight mt-2">12,403</h2>
+</div>
+<span class="material-symbols-outlined text-cobalt-light/80 p-2 bg-cobalt-subtle rounded-lg">group</span>
+</div>
+<div class="flex items-center gap-2 mt-auto z-10">
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12.5%
+                        </span>
+<span class="text-slate-400 text-xs">vs last month</span>
+</div>
+</div>
+<div class="bento-card p-6 rounded-[24px] flex flex-col justify-between h-[160px] border-l-4 border-l-emerald-action relative overflow-hidden">
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Creator Requests</span>
+<h2 class="text-4xl font-light text-slate-800 tracking-tight mt-2">48</h2>
+</div>
+<span class="relative">
+<span class="absolute top-0 right-0 size-2.5 bg-red-500 border-2 border-white rounded-full"></span>
+<span class="material-symbols-outlined text-emerald-600 p-2 bg-emerald-50 rounded-lg">verified_user</span>
+</span>
+</div>
+<div class="flex items-center justify-between mt-auto z-10">
+<span class="text-slate-500 text-xs font-medium">15 Pending Approval</span>
+<a class="text-xs text-cobalt-DEFAULT hover:underline font-medium" href="#">Review All</a>
+</div>
+</div>
+<div class="bento-card p-6 rounded-[24px] flex flex-col justify-between h-[160px] bg-gradient-to-br from-[#002D62] to-[#0047AB] text-white">
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col gap-1">
+<span class="text-blue-200 text-xs font-bold uppercase tracking-widest">Pro Members</span>
+<h2 class="text-4xl font-light text-white tracking-tight mt-2">856</h2>
+</div>
+<span class="material-symbols-outlined text-white/80 p-2 bg-white/10 rounded-lg backdrop-blur-sm">diamond</span>
+</div>
+<div class="w-full bg-white/10 rounded-full h-1.5 mt-auto">
+<div class="bg-emerald-400 h-1.5 rounded-full w-[78%] shadow-[0_0_10px_rgba(52,211,153,0.5)]"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-blue-100 text-[10px]">+24 today</span>
+<span class="text-blue-100 text-[10px] font-mono">98% Retention</span>
+</div>
+</div>
+<div class="bento-card p-6 rounded-[24px] flex flex-col justify-between h-[160px]">
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Platform Health</span>
+<h2 class="text-4xl font-light text-slate-800 tracking-tight mt-2">99.9<span class="text-xl text-slate-400">%</span></h2>
+</div>
+<span class="material-symbols-outlined text-slate-400 p-2 bg-slate-50 rounded-lg">dns</span>
+</div>
+<div class="flex gap-2 mt-auto">
+<div class="flex-1 h-8 bg-slate-50 rounded flex items-end justify-center pb-1 gap-0.5 overflow-hidden">
+<div class="w-1 bg-cobalt-light/40 h-[40%] rounded-t-sm"></div>
+<div class="w-1 bg-cobalt-light/40 h-[60%] rounded-t-sm"></div>
+<div class="w-1 bg-cobalt-light/60 h-[30%] rounded-t-sm"></div>
+<div class="w-1 bg-cobalt-light/40 h-[50%] rounded-t-sm"></div>
+<div class="w-1 bg-emerald-400 h-[80%] rounded-t-sm"></div>
+<div class="w-1 bg-cobalt-light/40 h-[45%] rounded-t-sm"></div>
+<div class="w-1 bg-cobalt-light/30 h-[20%] rounded-t-sm"></div>
+</div>
+<div class="flex flex-col justify-end text-right">
+<span class="text-[10px] text-emerald-600 font-bold uppercase">Optimal</span>
+<span class="text-[10px] text-slate-400">Latency: 12ms</span>
+</div>
+</div>
+</div>
+</section>
+<section class="glass-card rounded-[24px] overflow-hidden flex flex-col border border-cobalt-border shadow-lg">
+<div class="p-6 border-b border-cobalt-border bg-white/50 backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<h3 class="text-lg font-semibold text-cobalt-dark">All Users</h3>
+<span class="px-2 py-0.5 bg-cobalt-subtle text-cobalt-DEFAULT text-xs font-bold rounded-full border border-cobalt-border">12,451</span>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<div class="flex items-center bg-white rounded-lg border border-cobalt-border p-1 shadow-sm">
+<button class="px-3 py-1.5 text-xs font-medium bg-cobalt-subtle text-cobalt-dark rounded shadow-sm transition-all">All</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-cobalt-dark hover:bg-slate-50 rounded transition-all">Students</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-cobalt-dark hover:bg-slate-50 rounded transition-all">Creators</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-cobalt-dark hover:bg-slate-50 rounded transition-all">Admins</button>
+</div>
+<div class="h-6 w-px bg-slate-200 mx-1"></div>
+<button class="flex items-center gap-2 px-4 py-2 bg-cobalt-dark text-white text-sm font-medium rounded-lg hover:bg-cobalt-DEFAULT transition-all shadow-md hover:shadow-lg">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add User</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-cobalt-subtle/30 border-b border-cobalt-border">
+<th class="py-3 px-6 text-xs font-bold text-cobalt-dark uppercase tracking-widest w-[60px]">
+<input class="rounded border-slate-300 text-cobalt-DEFAULT focus:ring-0 cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-3 px-6 text-xs font-bold text-cobalt-dark uppercase tracking-widest cursor-pointer hover:bg-cobalt-subtle/50 transition-colors">
+                                    User Profile <span class="material-symbols-outlined align-middle text-[14px] opacity-50">sort</span>
+</th>
+<th class="py-3 px-6 text-xs font-bold text-cobalt-dark uppercase tracking-widest cursor-pointer hover:bg-cobalt-subtle/50 transition-colors">
+                                    Role <span class="material-symbols-outlined align-middle text-[14px] opacity-50">sort</span>
+</th>
+<th class="py-3 px-6 text-xs font-bold text-cobalt-dark uppercase tracking-widest">
+                                    Status
+                                </th>
+<th class="py-3 px-6 text-xs font-bold text-cobalt-dark uppercase tracking-widest cursor-pointer hover:bg-cobalt-subtle/50 transition-colors">
+                                    Join Date
+                                </th>
+<th class="py-3 px-6 text-xs font-bold text-cobalt-dark uppercase tracking-widest cursor-pointer hover:bg-cobalt-subtle/50 transition-colors">
+                                    Last Activity
+                                </th>
+<th class="py-3 px-6 text-xs font-bold text-cobalt-dark uppercase tracking-widest text-right">
+                                    Actions
+                                </th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 bg-white">
+<tr class="group hover:bg-cobalt-subtle/10 transition-colors duration-150">
+<td class="py-3 px-6">
+<input class="rounded border-slate-300 text-cobalt-DEFAULT focus:ring-0 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox"/>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 text-xs font-bold shadow-sm">
+                                            JD
+                                        </div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800">Jonathan Doe</span>
+<span class="text-[11px] text-slate-400">jonathan@eduquest.com</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 uppercase tracking-wide">
+                                        Student
+                                    </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></span>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="py-3 px-6 text-xs text-slate-500 font-mono">Oct 24, 2023</td>
+<td class="py-3 px-6 text-xs text-slate-500">2 mins ago</td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded-lg hover:bg-cobalt-subtle text-cobalt-DEFAULT transition-colors" title="View Portfolio">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors" title="Promote User">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-red-50 text-red-500 transition-colors" title="Suspend User">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-cobalt-subtle/10 transition-colors duration-150 bg-slate-50/30">
+<td class="py-3 px-6">
+<input class="rounded border-slate-300 text-cobalt-DEFAULT focus:ring-0 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox"/>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-indigo-100 border border-indigo-200 flex items-center justify-center text-indigo-600 text-xs font-bold shadow-sm">
+                                            AS
+                                        </div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800">Sarah Al-Fayed</span>
+<span class="text-[11px] text-slate-400">sarah.alfayed@tech.io</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-100 uppercase tracking-wide">
+<span class="material-symbols-outlined text-[12px]">verified</span> Creator
+                                    </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></span>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="py-3 px-6 text-xs text-slate-500 font-mono">Sep 12, 2023</td>
+<td class="py-3 px-6 text-xs text-slate-500">4 hours ago</td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded-lg hover:bg-cobalt-subtle text-cobalt-DEFAULT transition-colors" title="View Portfolio">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors" title="Promote User">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-red-50 text-red-500 transition-colors" title="Suspend User">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-cobalt-subtle/10 transition-colors duration-150">
+<td class="py-3 px-6">
+<input class="rounded border-slate-300 text-cobalt-DEFAULT focus:ring-0 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox"/>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cobalt-dark text-white flex items-center justify-center text-xs font-bold shadow-md">
+                                            MK
+                                        </div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800">Michael Klein</span>
+<span class="text-[11px] text-slate-400">admin@eduquest.com</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 uppercase tracking-wide">
+<span class="material-symbols-outlined text-[12px]">security</span> Admin
+                                    </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-amber-400"></span>
+<span class="text-xs font-medium text-slate-600">Away</span>
+</div>
+</td>
+<td class="py-3 px-6 text-xs text-slate-500 font-mono">Jan 01, 2023</td>
+<td class="py-3 px-6 text-xs text-slate-500">1 day ago</td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded-lg hover:bg-cobalt-subtle text-cobalt-DEFAULT transition-colors" title="View Portfolio">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors" title="Promote User">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-red-50 text-red-500 transition-colors" title="Suspend User">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-cobalt-subtle/10 transition-colors duration-150 bg-red-50/20">
+<td class="py-3 px-6">
+<input class="rounded border-slate-300 text-cobalt-DEFAULT focus:ring-0 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox"/>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-red-100 border border-red-200 flex items-center justify-center text-red-600 text-xs font-bold shadow-sm">
+                                            TR
+                                        </div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800">Tyler Rose</span>
+<span class="text-[11px] text-slate-400">tyler@example.com</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 uppercase tracking-wide">
+                                        Student
+                                    </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-red-500"></span>
+<span class="text-xs font-medium text-slate-600">Suspended</span>
+</div>
+</td>
+<td class="py-3 px-6 text-xs text-slate-500 font-mono">Nov 15, 2023</td>
+<td class="py-3 px-6 text-xs text-slate-500">2 weeks ago</td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded-lg hover:bg-cobalt-subtle text-cobalt-DEFAULT transition-colors" title="View Portfolio">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors" title="Reinstate User">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-cobalt-subtle/10 transition-colors duration-150">
+<td class="py-3 px-6">
+<input class="rounded border-slate-300 text-cobalt-DEFAULT focus:ring-0 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox"/>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xs font-bold shadow-sm">
+                                            EL
+                                        </div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800">Elena Liu</span>
+<span class="text-[11px] text-slate-400">e.liu@academy.org</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 uppercase tracking-wide">
+                                        Student
+                                    </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></span>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="py-3 px-6 text-xs text-slate-500 font-mono">Dec 10, 2023</td>
+<td class="py-3 px-6 text-xs text-slate-500">1 hour ago</td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded-lg hover:bg-cobalt-subtle text-cobalt-DEFAULT transition-colors" title="View Portfolio">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors" title="Promote User">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-red-50 text-red-500 transition-colors" title="Suspend User">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-cobalt-subtle/10 transition-colors duration-150">
+<td class="py-3 px-6">
+<input class="rounded border-slate-300 text-cobalt-DEFAULT focus:ring-0 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox"/>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-purple-100 border border-purple-200 flex items-center justify-center text-purple-600 text-xs font-bold shadow-sm">
+                                            DK
+                                        </div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-800">David Kim</span>
+<span class="text-[11px] text-slate-400">dkim@design.net</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-100 uppercase tracking-wide">
+<span class="material-symbols-outlined text-[12px]">verified</span> Creator
+                                    </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></span>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="py-3 px-6 text-xs text-slate-500 font-mono">Feb 28, 2023</td>
+<td class="py-3 px-6 text-xs text-slate-500">15 mins ago</td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded-lg hover:bg-cobalt-subtle text-cobalt-DEFAULT transition-colors" title="View Portfolio">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors" title="Promote User">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-red-50 text-red-500 transition-colors" title="Suspend User">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-white border-t border-cobalt-border flex items-center justify-between">
+<span class="text-xs text-slate-400 font-medium">Showing 1-6 of 12,451 users</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded-md border border-slate-200 text-slate-400 text-xs hover:border-cobalt-DEFAULT hover:text-cobalt-DEFAULT transition-colors disabled:opacity-50">Previous</button>
+<button class="px-3 py-1 rounded-md bg-cobalt-DEFAULT text-white text-xs shadow-md">1</button>
+<button class="px-3 py-1 rounded-md border border-slate-200 text-slate-500 text-xs hover:border-cobalt-DEFAULT hover:text-cobalt-DEFAULT transition-colors">2</button>
+<button class="px-3 py-1 rounded-md border border-slate-200 text-slate-500 text-xs hover:border-cobalt-DEFAULT hover:text-cobalt-DEFAULT transition-colors">3</button>
+<span class="text-slate-300 text-xs">...</span>
+<button class="px-3 py-1 rounded-md border border-slate-200 text-slate-400 text-xs hover:border-cobalt-DEFAULT hover:text-cobalt-DEFAULT transition-colors">Next</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body></html>

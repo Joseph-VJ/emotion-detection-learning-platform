@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduQuest Zenith Performance Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "cobalt": {
+                        DEFAULT: "#0047AB", // Cobalt Blue
+                        dark: "#002D62",    // Deep Cobalt
+                        light: "#4169E1",   // Royal Blueish
+                        subtle: "rgba(0, 71, 171, 0.08)"
+                    },
+                    "ivory": {
+                        DEFAULT: "#FFFFF0",
+                        canvas: "#FDFBF7",
+                        surface: "#FFFFFF"
+                    },
+                    "emerald": {
+                        soft: "#34D399",
+                        action: "#10B981",
+                        dark: "#059669"
+                    },
+                    "slate": {
+                        800: "#1e293b",
+                        900: "#0f172a"
+                    }
+                },
+                fontFamily: {
+                    "display": ["Inter", "sans-serif"]
+                },
+                boxShadow: {
+                    'glass': '0 8px 32px 0 rgba(0, 45, 98, 0.05)',
+                    'card': '0 4px 20px -2px rgba(0, 71, 171, 0.04)',
+                    'glow': '0 0 20px rgba(16, 185, 129, 0.2)'
+                }
+            },
+        },
+    }
+</script>
+<style>
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #0047AB;
+    }
+    body {
+        background-color: #FDFBF7;
+        color: #1e293b;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 0.5px solid rgba(0, 71, 171, 0.15);
+        box-shadow: 0 4px 20px -5px rgba(0, 45, 98, 0.03);
+    }
+    .glass-card-hover:hover {
+        border-color: rgba(0, 71, 171, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -5px rgba(0, 45, 98, 0.08);
+    }
+    .sidebar-bg {
+        background: linear-gradient(180deg, #00308F 0%, #002D62 100%);
+        box-shadow: 4px 0 24px rgba(0, 45, 98, 0.15);
+    }.border-thin {
+        border-width: 0.5px;
+    }
+    .text-gradient {
+        background: linear-gradient(135deg, #0047AB 0%, #10B981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+</head>
+<body class="font-display overflow-hidden selection:bg-cobalt-light selection:text-white h-screen w-full relative">
+<div class="fixed inset-0 z-[-1] bg-[#FDFBF7]"></div>
+<div class="fixed top-[-10%] right-[-5%] w-[800px] h-[800px] bg-cobalt-light/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-emerald-soft/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="relative flex h-full w-full overflow-hidden">
+<aside class="hidden md:flex flex-col w-[90px] lg:w-[100px] h-[calc(100vh-2rem)] m-4 rounded-[24px] sidebar-bg z-20 items-center py-8 gap-8 shrink-0 relative text-white">
+<div class="flex flex-col items-center gap-2 mb-4 cursor-pointer group">
+<div class="size-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20 group-hover:bg-emerald-action transition-all duration-300">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">school</span>
+</div>
+</div>
+<nav class="flex flex-col gap-6 w-full px-4 flex-1 items-center justify-center">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">home</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Overview</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">auto_stories</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Courses</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl bg-white text-cobalt-dark shadow-lg cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined filled">monitoring</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Analytics</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">groups</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Community</div>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-6 items-center w-full px-4">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-emerald-action shadow-md" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx2eR7ifynJ2KDqyMCJrA3_5I6hgCIfQP6mALX_1jzZGzDz9S6nEehWMJmGzKtOKqXIg5bN10Tm_L5LGQBT9wvQueJiWNPJ3jE5sOcosknILXyNXaDk4c_g2YemM-o578pRhb3jmaxu3ZBmNWjGWjPpgwcrCRE13jKd6ZDwy7O_CAK_ria1-XOB6EThB0oteRyznf9NmZx5GKmi9xSy6u9re7K32wM7QXA5x3hQ8zcZvoXjHtuuua6_tYYQk0HxFAnurGFltsUoBK4');"></div>
+</div>
+</aside>
+<main class="flex-1 h-full overflow-y-auto relative z-10 p-6 md:p-8 scroll-smooth">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-8 pb-20">
+<header class="flex items-center justify-between w-full py-2 mb-2">
+<div class="flex items-center gap-3 pl-2">
+<span class="text-slate-400 font-medium tracking-wide text-sm">Dashboard</span>
+<span class="text-slate-300 text-xs material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span class="text-cobalt-dark font-semibold tracking-wide text-sm">Analytics</span>
+</div>
+<div class="flex items-center gap-4 pr-2">
+<button class="h-10 px-6 rounded-full bg-emerald-action hover:bg-emerald-600 text-white text-xs font-semibold tracking-wide uppercase transition-all shadow-glow hover:shadow-lg flex items-center gap-2 transform hover:-translate-y-0.5">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Download Transcript
+                    </button>
+</div>
+</header>
+<section class="relative w-full rounded-[32px] overflow-hidden glass-card p-1 min-h-[500px] flex flex-col">
+<div class="flex items-center justify-between px-8 pt-8 pb-4">
+<div>
+<h1 class="text-2xl font-light text-slate-800">Skill Growth Architecture</h1>
+<p class="text-sm text-slate-500 font-light mt-1">Real-time competence mapping across core engineering verticals.</p>
+</div>
+<div class="flex items-center gap-6 text-xs font-medium uppercase tracking-widest">
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-cobalt-DEFAULT"></span>
+<span class="text-slate-600">Current Level</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-emerald-action/50 border border-emerald-action"></span>
+<span class="text-slate-600">Cohort Average</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center relative w-full h-full p-4 overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,71,171,0.03)_1px,_transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+<div class="relative size-[400px] md:size-[500px]">
+<svg class="w-full h-full drop-shadow-xl" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="cobaltGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="rgba(0, 71, 171, 0.9)"></stop>
+<stop offset="100%" stop-color="rgba(0, 45, 98, 0.7)"></stop>
+</linearGradient>
+<linearGradient id="emeraldGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="rgba(52, 211, 153, 0.4)"></stop>
+<stop offset="100%" stop-color="rgba(16, 185, 129, 0.1)"></stop>
+</linearGradient>
+</defs>
+<g fill="none" stroke="rgba(0,0,0,0.05)" stroke-width="1">
+<polygon points="250,50 423,150 423,350 250,450 77,350 77,150"></polygon> 
+<polygon points="250,90 388,170 388,330 250,410 112,330 112,170"></polygon>
+<polygon points="250,130 354,190 354,310 250,370 146,310 146,190"></polygon>
+<polygon points="250,170 319,210 319,290 250,330 181,290 181,210"></polygon> 
+</g>
+<g stroke="rgba(0,0,0,0.05)" stroke-dasharray="4 4" stroke-width="1">
+<line x1="250" x2="250" y1="250" y2="50"></line>
+<line x1="250" x2="423" y1="250" y2="150"></line>
+<line x1="250" x2="423" y1="250" y2="350"></line>
+<line x1="250" x2="250" y1="250" y2="450"></line>
+<line x1="250" x2="77" y1="250" y2="350"></line>
+<line x1="250" x2="77" y1="250" y2="150"></line>
+</g>
+<polygon class="transition-all duration-1000 ease-out" fill="url(#emeraldGradient)" opacity="0.6" points="250,110 370,180 370,320 250,390 130,320 130,180" stroke="#34D399" stroke-width="2"></polygon>
+<polygon class="drop-shadow-lg transition-all duration-1000 ease-out origin-center hover:scale-[1.01] cursor-pointer" fill="rgba(0, 71, 171, 0.2)" points="250,60 405,160 390,340 250,400 120,310 100,200" stroke="#0047AB" stroke-width="3">
+<animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0.8;1;0.8"></animate>
+</polygon>
+<circle cx="250" cy="60" fill="#fff" r="4" stroke="#0047AB" stroke-width="2"></circle>
+<circle cx="405" cy="160" fill="#fff" r="4" stroke="#0047AB" stroke-width="2"></circle>
+<circle cx="390" cy="340" fill="#fff" r="4" stroke="#0047AB" stroke-width="2"></circle>
+<circle cx="250" cy="400" fill="#fff" r="4" stroke="#0047AB" stroke-width="2"></circle>
+<circle cx="120" cy="310" fill="#fff" r="4" stroke="#0047AB" stroke-width="2"></circle>
+<circle cx="100" cy="200" fill="#fff" r="4" stroke="#0047AB" stroke-width="2"></circle>
+</svg>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 bg-white/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-cobalt-dark shadow-sm">Algorithms</div>
+<div class="absolute top-[28%] right-0 translate-x-4 bg-white/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-cobalt-dark shadow-sm">System Design</div>
+<div class="absolute bottom-[28%] right-0 translate-x-4 bg-white/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-cobalt-dark shadow-sm">Databases</div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 bg-white/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-cobalt-dark shadow-sm">Security</div>
+<div class="absolute bottom-[28%] left-0 -translate-x-4 bg-white/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-cobalt-dark shadow-sm">Testing</div>
+<div class="absolute top-[28%] left-0 -translate-x-4 bg-white/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-cobalt-dark shadow-sm">Frontend</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<article class="glass-card glass-card-hover rounded-[24px] p-8 flex flex-col justify-between h-[320px] transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="p-2 bg-cobalt-subtle rounded-lg text-cobalt-DEFAULT">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</span>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Velocity</span>
+</div>
+<span class="text-emerald-600 text-xs font-medium bg-emerald-50 px-2 py-1 rounded">+12% vs last week</span>
+</div>
+<div class="mt-4">
+<div class="text-4xl font-light text-slate-800">32.5<span class="text-xl text-slate-400 font-normal ml-1">hrs</span></div>
+<div class="text-sm text-slate-400 mt-1 font-light">Learned this week</div>
+</div>
+<div class="mt-auto h-[120px] w-full flex items-end justify-between gap-2 px-1">
+<div class="w-full bg-cobalt-subtle/50 rounded-t-sm h-[40%] relative group">
+<div class="absolute bottom-0 w-full bg-cobalt-light/30 rounded-t-sm h-0 group-hover:h-full transition-all duration-500"></div>
+</div>
+<div class="w-full bg-cobalt-subtle/50 rounded-t-sm h-[60%] relative group">
+<div class="absolute bottom-0 w-full bg-cobalt-light/30 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-75"></div>
+</div>
+<div class="w-full bg-cobalt-subtle/50 rounded-t-sm h-[30%] relative group">
+<div class="absolute bottom-0 w-full bg-cobalt-light/30 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-100"></div>
+</div>
+<div class="w-full bg-cobalt-subtle/50 rounded-t-sm h-[80%] relative group">
+<div class="absolute bottom-0 w-full bg-cobalt-light/30 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-150"></div>
+</div>
+<div class="w-full bg-cobalt-subtle/50 rounded-t-sm h-[50%] relative group">
+<div class="absolute bottom-0 w-full bg-cobalt-light/30 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-200"></div>
+</div>
+<div class="w-full bg-cobalt-subtle/50 rounded-t-sm h-[90%] relative group">
+<div class="absolute bottom-0 w-full bg-cobalt-light/30 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-300"></div>
+</div>
+<div class="w-full bg-cobalt-DEFAULT rounded-t-sm h-[75%] shadow-[0_0_15px_rgba(0,71,171,0.3)] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-cobalt-dark opacity-0 group-hover:opacity-100 transition-opacity">Today</div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] text-slate-300 uppercase font-medium mt-2">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span class="text-cobalt-DEFAULT">S</span>
+</div>
+</article>
+<article class="glass-card glass-card-hover rounded-[24px] p-8 flex flex-col justify-between h-[320px] transition-all relative overflow-hidden">
+<div class="absolute top-0 right-0 w-[150px] h-[150px] bg-gradient-to-bl from-emerald-50 to-transparent rounded-bl-full -z-10"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="p-2 bg-emerald-50 rounded-lg text-emerald-600 border border-emerald-100/50">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+</span>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Consistency</span>
+</div>
+<div class="mt-4 relative">
+<div class="text-4xl font-light text-slate-800">42<span class="text-xl text-slate-400 font-normal ml-1">days</span></div>
+<div class="text-sm text-slate-400 mt-1 font-light">Current Streak</div>
+</div>
+<div class="mt-auto">
+<div class="grid grid-cols-7 gap-2">
+<div class="aspect-square rounded-md bg-emerald-action opacity-20"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-40"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-60"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-80"></div>
+<div class="aspect-square rounded-md bg-emerald-action"></div>
+<div class="aspect-square rounded-md bg-emerald-action"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-90"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-80"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-60"></div>
+<div class="aspect-square rounded-md bg-emerald-action"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-40"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-20"></div>
+<div class="aspect-square rounded-md bg-emerald-action opacity-60"></div>
+<div class="aspect-square rounded-md bg-emerald-action animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.4)]"></div>
+</div>
+<p class="text-[10px] text-emerald-600/80 mt-3 font-medium text-center">You're in the top 2% of consistent learners!</p>
+</div>
+</article>
+<article class="glass-card glass-card-hover rounded-[24px] p-8 flex flex-col justify-between h-[320px] transition-all relative overflow-hidden">
+<div class="absolute -bottom-10 -right-10 w-[200px] h-[200px] bg-cobalt-subtle rounded-full blur-3xl z-0"></div>
+<div class="flex items-center gap-2 mb-2 relative z-10">
+<span class="p-2 bg-cobalt-subtle rounded-lg text-cobalt-DEFAULT">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</span>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Standing</span>
+</div>
+<div class="mt-auto mb-auto flex flex-col items-center justify-center relative z-10">
+<div class="relative size-40 flex items-center justify-center">
+<svg class="size-full rotate-[-90deg]" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="rgba(0,0,0,0.05)" stroke-width="8"></circle>
+<circle class="drop-shadow-lg" cx="50" cy="50" fill="none" r="45" stroke="url(#cobaltGradient)" stroke-dasharray="283" stroke-dashoffset="10" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-5xl font-light text-slate-800 tracking-tighter">98<span class="text-2xl align-top text-slate-400 font-extralight">%</span></span>
+</div>
+</div>
+</div>
+<div class="text-center relative z-10">
+<div class="text-lg text-slate-800 font-medium">Global Percentile</div>
+<div class="text-sm text-slate-400 font-light">Outperforming 98% of peers</div>
+</div>
+</article>
+</div>
+<section class="glass-card rounded-[24px] p-8 mt-4 border-thin border-cobalt-subtle">
+<div class="flex items-center justify-between mb-6 border-b border-slate-100 pb-4">
+<h2 class="text-lg font-light text-slate-800">Recent Milestone Mastery</h2>
+<button class="text-xs font-bold text-cobalt-DEFAULT hover:text-cobalt-dark uppercase tracking-wider flex items-center gap-1">
+                        View Full Report <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-xl hover:bg-white/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-700">Dynamic Programming</h3>
+<p class="text-xs text-slate-400">Completed 2 hours ago</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right hidden sm:block">
+<div class="text-xs font-bold text-slate-500 uppercase tracking-widest">Score</div>
+<div class="text-sm font-mono text-slate-800">98/100</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-cobalt-DEFAULT transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl hover:bg-white/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-cobalt-subtle text-cobalt-DEFAULT flex items-center justify-center border border-cobalt-light/10">
+<span class="material-symbols-outlined text-[20px]">architecture</span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-700">Microservices Pattern</h3>
+<p class="text-xs text-slate-400">In Progress • 85%</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right hidden sm:block">
+<div class="text-xs font-bold text-slate-500 uppercase tracking-widest">Time Spent</div>
+<div class="text-sm font-mono text-slate-800">4h 20m</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-cobalt-DEFAULT transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduQuest Zenith Secure Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "cobalt": {
+                        DEFAULT: "#0047AB", // Cobalt Blue
+                        dark: "#002D62",    // Deep Cobalt
+                        light: "#4169E1",   // Royal Blueish
+                        subtle: "rgba(0, 71, 171, 0.15)"
+                    },
+                    "ivory": {
+                        DEFAULT: "#FFFFF0",
+                        canvas: "#FDFBF7",
+                        surface: "#FFFFFF"
+                    },
+                    "emerald": {
+                        soft: "#34D399",
+                        action: "#10B981"
+                    },
+                    "slate": {
+                        800: "#1e293b",
+                        900: "#0f172a"
+                    }
+                },
+                fontFamily: {
+                    "display": ["Inter", "sans-serif"]
+                },
+                boxShadow: {
+                    'glass': '0 8px 32px 0 rgba(0, 45, 98, 0.1)',
+                    'input': '0 2px 6px rgba(0, 71, 171, 0.04)',
+                    'input-focus': '0 4px 12px rgba(0, 71, 171, 0.08)'
+                },
+                animation: {
+                    'float': 'float 6s ease-in-out infinite',
+                    'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                },
+                keyframes: {
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0)' },
+                        '50%': { transform: 'translateY(-20px)' },
+                    }
+                }
+            },
+        },
+    }
+</script>
+<style>
+    body {
+        background-color: #FDFBF7;
+        color: #1e293b;
+    }
+    .text-shadow {
+        text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .input-transition {
+        transition: all 0.2s ease-in-out;
+    }
+</style>
+</head>
+<body class="font-display h-screen w-full overflow-hidden flex bg-ivory-canvas">
+<div class="hidden lg:flex relative w-1/2 h-full bg-gradient-to-b from-[#00308F] to-cobalt-dark flex-col justify-between p-12 z-10 overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-30 pointer-events-none">
+<div class="absolute top-[-20%] left-[-20%] w-[800px] h-[800px] bg-cobalt-light rounded-full blur-[120px] mix-blend-overlay"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#001040] rounded-full blur-[100px] mix-blend-multiply"></div>
+</div>
+<div class="relative z-20 flex items-center gap-3">
+<div class="size-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-md border border-white/20 shadow-lg">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">school</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-white">EduQuest</span>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<div class="absolute w-[500px] h-[500px] bg-cobalt-light/20 rounded-full blur-[80px] animate-pulse-slow"></div>
+<div class="relative w-[320px] h-[320px] rounded-full border border-white/10 flex items-center justify-center animate-float">
+<div class="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent rounded-full backdrop-blur-[2px]"></div>
+<div class="w-[240px] h-[240px] rounded-full border border-white/20 flex items-center justify-center shadow-[0_0_30px_rgba(0,71,171,0.3)] rotate-12">
+<div class="w-[180px] h-[180px] rounded-full border border-emerald-soft/30 flex items-center justify-center -rotate-45 relative">
+<div class="absolute inset-0 bg-emerald-soft/10 rounded-full blur-xl"></div>
+<div class="w-24 h-24 bg-gradient-to-br from-white to-cobalt-light rounded-xl transform rotate-45 blur-md opacity-80 mix-blend-overlay"></div>
+<span class="material-symbols-outlined text-6xl text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.9)] relative z-10">hub</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-20 max-w-lg">
+<div class="flex items-center gap-2 mb-4">
+<div class="h-[1px] w-8 bg-emerald-action"></div>
+<span class="text-emerald-soft text-xs font-bold uppercase tracking-widest">Secure Environment</span>
+</div>
+<h1 class="text-4xl font-light text-white leading-tight mb-4">
+                Access the <span class="font-bold">Zenith</span> of<br/>coding mastery.
+            </h1>
+<p class="text-blue-100/70 font-light text-lg">
+                Authenticate to resume your personalized curriculum and access the creator network.
+            </p>
+</div>
+</div>
+<div class="w-full lg:w-1/2 h-full bg-ivory-canvas flex flex-col items-center justify-center p-6 lg:p-20 relative">
+<div class="w-full max-w-[440px] flex flex-col gap-8 relative z-10">
+<div class="lg:hidden flex items-center gap-2 mb-4 justify-center">
+<div class="size-8 rounded-lg bg-cobalt-DEFAULT flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">school</span>
+</div>
+<span class="text-lg font-bold text-cobalt-dark">EduQuest</span>
+</div>
+<div class="text-center lg:text-left">
+<h2 class="text-3xl font-light text-slate-800 tracking-tight">Welcome back</h2>
+<p class="mt-2 text-slate-500 font-light">Please enter your credentials to continue.</p>
+</div>
+<div class="bg-white p-1.5 rounded-full border border-cobalt-subtle shadow-input flex items-center relative">
+<button class="flex-1 py-2 rounded-full bg-cobalt-dark text-white text-sm font-medium shadow-md transition-all">Student</button>
+<button class="flex-1 py-2 rounded-full text-slate-500 hover:text-cobalt-dark text-sm font-medium transition-all hover:bg-slate-50">Creator</button>
+<button class="flex-1 py-2 rounded-full text-slate-500 hover:text-cobalt-dark text-sm font-medium transition-all hover:bg-slate-50">Admin</button>
+</div>
+<form class="flex flex-col gap-5 mt-2">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-slate-700 uppercase tracking-wider pl-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="absolute left-4 top-3.5 text-slate-400 group-focus-within:text-cobalt-DEFAULT transition-colors material-symbols-outlined text-[20px]">mail</span>
+<input class="w-full bg-white text-slate-800 text-sm pl-11 pr-4 py-3.5 rounded-xl border border-cobalt-subtle placeholder-slate-400 focus:ring-2 focus:ring-cobalt-light/10 focus:border-cobalt-DEFAULT shadow-input hover:shadow-input-focus input-transition" id="email" placeholder="alexander@eduquest.zenith" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between pl-1">
+<label class="text-xs font-bold text-slate-700 uppercase tracking-wider" for="password">Password</label>
+<a class="text-xs font-medium text-cobalt-DEFAULT hover:text-cobalt-dark transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<span class="absolute left-4 top-3.5 text-slate-400 group-focus-within:text-cobalt-DEFAULT transition-colors material-symbols-outlined text-[20px]">lock</span>
+<input class="w-full bg-white text-slate-800 text-sm pl-11 pr-12 py-3.5 rounded-xl border border-cobalt-subtle placeholder-slate-400 focus:ring-2 focus:ring-cobalt-light/10 focus:border-cobalt-DEFAULT shadow-input hover:shadow-input-focus input-transition" id="password" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-4 top-3.5 text-slate-400 hover:text-slate-600 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<button class="mt-4 w-full bg-emerald-action hover:bg-[#0EA271] text-white font-medium py-3.5 rounded-full shadow-lg shadow-emerald-action/20 hover:shadow-emerald-action/30 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2 group" type="button">
+<span>Secure Login</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<div class="relative flex py-2 items-center">
+<div class="flex-grow border-t border-slate-200"></div>
+<span class="flex-shrink-0 mx-4 text-xs text-slate-400 font-medium uppercase tracking-wider">Or continue with</span>
+<div class="flex-grow border-t border-slate-200"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-white border border-cobalt-subtle hover:border-cobalt-light/30 rounded-xl py-2.5 shadow-sm hover:shadow-md transition-all group">
+<img alt="Google" class="w-5 h-5 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf8QYnWPdxTUax70YlgD1zutRuwPRlwY4Syh0HOYwPcGWq3LBRIeiUmO4IiuHacsQI4btIBm6BBMQd6CsE8RtTat-De7lfVlwHTTqYyxWV6MzYqIlgS9_-doqFVA3O4FejzvI8oidVheoixSM-a3F875WQAMrB7LBCwPmIN-yT9KbP4ILjqPPKGsullxocKWzhXZQ6dGJ8VenW6w5stFH5YFaYFFogSZFwr-0Nq2eRzeLKrwzAlavI2LQbeCiCiGXiInZp5tlDrma7"/>
+<span class="text-sm font-medium text-slate-600 group-hover:text-slate-900">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-white border border-cobalt-subtle hover:border-cobalt-light/30 rounded-xl py-2.5 shadow-sm hover:shadow-md transition-all group">
+<img alt="GitHub" class="w-5 h-5 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbB5JEd1YUXBPg8R8Xp9jGfl5TYoZsmC5LWhsj38PiR9yDllo8ayDZhJGLxIr2J7TzdNEmQfQjJE1c_xEfL9ZDTq8n_Am26ACIqJyS1vOvTnL41iE3cbitQp9tort3XaTKcFUEnTkHmOK8KZrjtIK9AmmQJWWdSlLGpzoQZK56sBGqqmH-IYdPJe63IaYLx_SP2RRraZ2risl4geBlF-WEa3LCnJGAk3L7QI2546lgKwMmLYgsKyhinh2nzBcmi2bQEKM6Db4n4ZVb"/>
+<span class="text-sm font-medium text-slate-600 group-hover:text-slate-900">GitHub</span>
+</button>
+</div>
+<div class="text-center mt-4">
+<span class="text-sm text-slate-500">Not a member? </span>
+<a class="text-sm font-semibold text-cobalt-DEFAULT hover:text-cobalt-dark underline decoration-emerald-action/50 hover:decoration-emerald-action underline-offset-4 transition-all" href="#">Apply for Zenith Access</a>
+</div>
+<div class="mt-8 flex items-center justify-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-slate-400 text-sm">encrypted</span>
+<span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">256-bit SSL Encrypted</span>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 w-64 h-64 bg-emerald-soft/5 rounded-tl-full pointer-events-none"></div>
+</div>
+
+</body></html>

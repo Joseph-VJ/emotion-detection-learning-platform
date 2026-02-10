@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduQuest Zenith Welcome</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b", // Soft Emerald
+                        "cobalt": "#0047AB", // Deep Cobalt
+                        "cobalt-light": "#4B8BBE",
+                        "ivory": "#FFFFF0", // Warm Ivory
+                        "background-light": "#FFFFF0",
+                        "background-dark": "#101622", // Darker blue-black for dark mode
+                        "glass-border": "rgba(255, 255, 255, 0.6)",
+                        "glass-bg": "rgba(255, 255, 255, 0.4)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "3rem", "full": "9999px"},
+                    backgroundImage: {
+                        'shimmer': 'linear-gradient(45deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 60%)',
+                        'cobalt-glow': 'radial-gradient(circle at 50% 30%, rgba(0, 71, 171, 0.15) 0%, rgba(255, 255, 240, 0) 60%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom utilities for glassmorphism and positioning */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        
+        .floating-shard {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(0,71,171,0.2));
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.4);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Subtle floating animation simulation via CSS transforms */
+        .float-1 { transform: rotate(15deg) translateY(0px); }
+        .float-2 { transform: rotate(-10deg) translateY(0px); }
+        .float-3 { transform: rotate(45deg) translateY(0px); }
+    </style>
+</head>
+<body class="bg-ivory dark:bg-background-dark font-display text-[#1a2c38] antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+<div class="relative min-h-screen w-full flex flex-col bg-cobalt-glow">
+<!-- Decorative Background Elements (Shards/Particles) -->
+<div class="absolute top-[10%] left-[5%] w-12 h-12 rounded-lg floating-shard float-1 opacity-60"></div>
+<div class="absolute top-[20%] right-[10%] w-8 h-8 rounded-md floating-shard float-2 opacity-50 bg-cobalt/10"></div>
+<div class="absolute bottom-[30%] left-[15%] w-16 h-16 rounded-xl floating-shard float-3 opacity-40"></div>
+<div class="absolute top-[40%] right-[25%] w-4 h-4 rounded-full bg-cobalt/20 blur-[2px]"></div>
+<div class="absolute bottom-[15%] right-[5%] w-24 h-24 rounded-full bg-cobalt/5 blur-[40px]"></div>
+<!-- Navbar -->
+<header class="relative z-50 flex items-center justify-between px-6 py-5 lg:px-12">
+<div class="flex items-center gap-3 text-cobalt dark:text-white">
+<div class="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">diamond</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-[#0d1b12] dark:text-white">EduQuest</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold text-[#5c6b7f] hover:text-cobalt transition-colors dark:text-gray-300" href="#">Dashboard</a>
+<a class="text-sm font-semibold text-[#5c6b7f] hover:text-cobalt transition-colors dark:text-gray-300" href="#">Creators</a>
+<a class="text-sm font-semibold text-[#5c6b7f] hover:text-cobalt transition-colors dark:text-gray-300" href="#">Mentorship</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-3 pl-4 border-l border-cobalt/10">
+<div class="text-right">
+<p class="text-xs font-bold text-[#0d1b12] dark:text-white">Alexander</p>
+<p class="text-[10px] font-medium text-primary uppercase tracking-wider">Zenith Tier</p>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-white shadow-sm" data-alt="User profile picture of Alexander" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArTmak5MCFM4YX5mQFcZtFNJ5ubrsrWJ0p12PzqUnTnbrjD9nQNbBJeEQ_YeRtNIRqPz61-HAhYgoL3iJXsh5TmooET6u7nXdn6WV8a6os6coqKLfi1bssg88VR4xANr_YHp4G_AVIc5NGIIUHafNFvCLgfkkp6PCKov4ekaHiphJ69UNbLsLN9cn1izmi6m3lE9x_Egoqdhfb1MpK6McKgyk56xwBhQ3S9FfVMcxAvd72c3goiOm8_0HY4pWZXVjuzpG8sQyvEKfZ");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 lg:px-8 w-full max-w-7xl mx-auto">
+<!-- Hero Section -->
+<div class="flex flex-col items-center text-center w-full max-w-4xl mx-auto mb-10">
+<!-- 3D Badge Placeholder -->
+<div class="relative w-48 h-48 md:w-64 md:h-64 mb-6 perspective-1000 group cursor-pointer">
+<!-- Halo effect behind badge -->
+<div class="absolute inset-0 bg-primary/20 blur-[50px] rounded-full scale-75 animate-pulse"></div>
+<!-- Badge Image -->
+<img alt="Golden 3D Zenith Creator badge with prismatic reflections and geometric facets" class="relative w-full h-full object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-700 ease-out" data-alt="Golden 3D Zenith Creator badge with prismatic reflections and geometric facets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBweNxNRDr7TyEGQhS2wuqTkdobpzWSlZyT7PHWc6NufOl6wkTMmApmy2bL-94wubBGKcpn7wKo70AjYsQ2depcr0tf7adllKxWCDq2loEVkJYOQRu74dS1l82sjiarWYvEASGsQAJ2xzIo8rjs-eloVlymAqaPCLtr5xZHufwzhv1I8E-9ZWf5GIYVk7L-HFx3QSE0KCsRBleUHlv1_rvy5eLCPLVJm1dqK04_VHnKOTWPAJBoCnTNGcveIuzTX8TD2weTgYZusFKa"/>
+</div>
+<!-- Text Content -->
+<div class="space-y-4 max-w-2xl">
+<h1 class="text-4xl md:text-6xl font-display font-light text-[#0d1b12] dark:text-white leading-tight tracking-tight">
+                        Welcome to the Elite, <span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-cobalt to-primary">Alexander</span>
+</h1>
+<p class="text-lg md:text-xl text-[#5c6b7f] dark:text-gray-300 font-medium">
+                        You have ascended to the Zenith tier. Your journey to mastery begins now.
+                    </p>
+</div>
+</div>
+<!-- Glassmorphic Action Card -->
+<div class="w-full max-w-[560px] glass-panel rounded-2xl p-6 md:p-8 mb-10">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-lg font-bold text-[#0d1b12] dark:text-white tracking-tight">Quick Start</h2>
+<span class="text-xs font-semibold text-cobalt bg-cobalt/10 px-3 py-1 rounded-full">3 steps remaining</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Action Item 1 -->
+<a class="group flex items-center justify-between p-4 rounded-xl hover:bg-white/50 dark:hover:bg-white/10 transition-all border border-transparent hover:border-white/60" href="#">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-12 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-cobalt dark:text-primary">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<div class="text-left">
+<p class="text-[#0d1b12] dark:text-white font-bold text-base leading-tight group-hover:text-cobalt transition-colors">Build Your First Course</p>
+<p class="text-sm text-[#5c6b7f] dark:text-gray-400">Launch the course builder studio</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#5c6b7f] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<!-- Action Item 2 -->
+<a class="group flex items-center justify-between p-4 rounded-xl hover:bg-white/50 dark:hover:bg-white/10 transition-all border border-transparent hover:border-white/60" href="#">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-12 rounded-full bg-gradient-to-br from-cobalt/10 to-cobalt/5 text-cobalt dark:text-blue-300">
+<span class="material-symbols-outlined">handyman</span>
+</div>
+<div class="text-left">
+<p class="text-[#0d1b12] dark:text-white font-bold text-base leading-tight group-hover:text-cobalt transition-colors">Explore Creator Tools</p>
+<p class="text-sm text-[#5c6b7f] dark:text-gray-400">Analytics, marketing &amp; more</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#5c6b7f] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<!-- Action Item 3 -->
+<a class="group flex items-center justify-between p-4 rounded-xl hover:bg-white/50 dark:hover:bg-white/10 transition-all border border-transparent hover:border-white/60" href="#">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-12 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 text-purple-600 dark:text-purple-300">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="text-left">
+<p class="text-[#0d1b12] dark:text-white font-bold text-base leading-tight group-hover:text-cobalt transition-colors">Meet Your Mentor</p>
+<p class="text-sm text-[#5c6b7f] dark:text-gray-400">Schedule your intro session</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#5c6b7f] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="relative overflow-hidden group w-full max-w-sm h-14 rounded-full bg-primary text-[#0d1b12] font-bold text-base tracking-wide shadow-[0_4px_20px_rgba(19,236,91,0.4)] hover:shadow-[0_6px_25px_rgba(19,236,91,0.6)] hover:-translate-y-0.5 transition-all duration-300">
+<div class="absolute inset-0 bg-shimmer translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
+<span class="relative z-10 flex items-center justify-center gap-2">
+                    Enter Creator Studio
+                    <span class="material-symbols-outlined text-xl">rocket_launch</span>
+</span>
+</button>
+</main>
+<!-- Footer / Copyright -->
+<footer class="relative z-10 py-6 text-center">
+<p class="text-xs text-[#5c6b7f]/60 dark:text-gray-500">© 2024 EduQuest Inc. All rights reserved.</p>
+</footer>
+</div>
+</body></html>

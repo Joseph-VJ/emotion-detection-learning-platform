@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduQuest Zenith Creator Studio Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "cobalt": {
+                        DEFAULT: "#0047AB", // Cobalt Blue
+                        dark: "#002D62",    // Deep Cobalt
+                        light: "#4169E1",   // Royal Blueish
+                        subtle: "rgba(0, 71, 171, 0.05)",
+                        border: "rgba(0, 71, 171, 0.15)"
+                    },
+                    "ivory": {
+                        DEFAULT: "#FFFFF0",
+                        canvas: "#FDFBF7",
+                        surface: "#FFFFFF"
+                    },
+                    "emerald": {
+                        soft: "#34D399",
+                        action: "#10B981"
+                    },
+                    "amber": {
+                        DEFAULT: "#f59e0b",
+                        soft: "#fcd34d",
+                        light: "#fffbeb"
+                    },
+                    "slate": {
+                        800: "#1e293b",
+                        900: "#0f172a"
+                    }
+                },
+                fontFamily: {
+                    "display": ["Inter", "sans-serif"]
+                },
+                boxShadow: {
+                    'glass': '0 8px 32px 0 rgba(0, 45, 98, 0.1)',
+                    'card': '0 2px 10px rgba(0, 71, 171, 0.05)',
+                    'glow': '0 0 20px rgba(0, 71, 171, 0.15)'
+                }
+            },
+        },
+    }
+</script>
+<style>
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #0047AB;
+    }
+    body {
+        background-color: #FDFBF7;color: #1e293b;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 71, 171, 0.15);
+        box-shadow: 0 4px 20px -5px rgba(0, 45, 98, 0.05);
+    }
+    .glass-card-hover:hover {
+        border-color: rgba(0, 71, 171, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -5px rgba(0, 45, 98, 0.1);
+    }
+    .glass-input {
+        background: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(0, 71, 171, 0.15);
+        backdrop-filter: blur(4px);
+    }
+    .glass-input:focus {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: #0047AB;
+        box-shadow: 0 0 0 2px rgba(0, 71, 171, 0.1);
+    }
+    .sidebar-bg {
+        background: linear-gradient(180deg, #00308F 0%, #002D62 100%);
+        box-shadow: 4px 0 24px rgba(0, 45, 98, 0.15);
+    }
+    .drop-zone {
+        background: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, rgba(253,251,247,0.4) 100%);
+        border: 2px dashed rgba(0, 71, 171, 0.2);
+        transition: all 0.3s ease;
+    }
+    .drop-zone:hover {
+        border-color: #0047AB;
+        background: radial-gradient(circle at center, rgba(255,255,255,0.95) 0%, rgba(240,245,255,0.6) 100%);
+        box-shadow: inset 0 0 20px rgba(0, 71, 171, 0.05);
+    }
+    @keyframes pulse-slow {
+        0% { transform: scale(1); opacity: 0.6; }
+        100% { transform: scale(1.1); opacity: 0.8; }
+    }
+</style>
+</head>
+<body class="font-display overflow-hidden selection:bg-cobalt-light selection:text-white h-screen w-full relative">
+<div class="fixed inset-0 z-[-1] bg-[#FDFBF7]"></div>
+<div class="fixed top-[-10%] right-[-5%] w-[800px] h-[800px] bg-cobalt-light/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-emerald-soft/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="relative flex h-full w-full overflow-hidden">
+<aside class="hidden md:flex flex-col w-[90px] lg:w-[100px] h-[calc(100vh-2rem)] m-4 rounded-[24px] sidebar-bg z-20 items-center py-8 gap-8 shrink-0 relative text-white">
+<div class="flex flex-col items-center gap-2 mb-4 cursor-pointer group">
+<div class="size-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20 group-hover:bg-emerald-action transition-all duration-300">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">movie_filter</span>
+</div>
+</div>
+<nav class="flex flex-col gap-6 w-full px-4 flex-1 items-center justify-center">
+<div class="relative group flex items-center justify-center size-12 rounded-xl bg-white text-cobalt-dark shadow-lg cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined filled">cloud_upload</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Studio</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">video_library</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Content</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">analytics</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Analytics</div>
+</div>
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">forum</span>
+<div class="absolute left-14 px-3 py-1.5 rounded bg-cobalt-dark text-xs font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50 shadow-md">Community</div>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-6 items-center w-full px-4">
+<div class="relative group flex items-center justify-center size-12 rounded-xl hover:bg-white/10 text-white/70 hover:text-white cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-emerald-action shadow-md" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx2eR7ifynJ2KDqyMCJrA3_5I6hgCIfQP6mALX_1jzZGzDz9S6nEehWMJmGzKtOKqXIg5bN10Tm_L5LGQBT9wvQueJiWNPJ3jE5sOcosknILXyNXaDk4c_g2YemM-o578pRhb3jmaxu3ZBmNWjGWjPpgwcrCRE13jKd6ZDwy7O_CAK_ria1-XOB6EThB0oteRyznf9NmZx5GKmi9xSy6u9re7K32wM7QXA5x3hQ8zcZvoXjHtuuua6_tYYQk0HxFAnurGFltsUoBK4');"></div>
+</div>
+</aside>
+<main class="flex-1 h-full overflow-y-auto relative z-10 p-6 md:p-8 scroll-smooth">
+<div class="max-w-[1600px] mx-auto flex flex-col gap-8 pb-20">
+<header class="flex items-center justify-between w-full py-2 mb-2">
+<div class="flex items-center gap-3 pl-2">
+<span class="text-slate-400 font-medium tracking-wide text-sm">Creator Studio</span>
+<span class="text-slate-300 text-xs material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span class="text-cobalt-dark font-semibold tracking-wide text-sm">Upload New Lesson</span>
+</div>
+<div class="flex items-center gap-4 pr-2">
+<button class="px-5 py-2 rounded-full bg-white text-cobalt-dark text-sm font-medium border border-cobalt-subtle hover:bg-cobalt-subtle transition-colors shadow-sm">
+                            Save Draft
+                        </button>
+<button class="size-11 rounded-full bg-white flex items-center justify-center text-cobalt-dark hover:bg-cobalt-subtle transition-colors relative border border-cobalt-subtle shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-3 right-3.5 size-2 rounded-full bg-emerald-action border border-white"></span>
+</button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full">
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="w-full relative group">
+<div class="glass-card rounded-[32px] p-8 md:p-12 relative overflow-hidden transition-all duration-500 hover:shadow-glass">
+<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-cobalt-light/5 to-transparent rounded-bl-full pointer-events-none"></div>
+<h1 class="text-2xl font-light text-slate-800 mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-cobalt-DEFAULT">movie</span>
+                                    Studio Upload
+                                </h1>
+<div class="drop-zone w-full aspect-[16/9] rounded-2xl flex flex-col items-center justify-center gap-4 cursor-pointer relative overflow-hidden group-hover:scale-[1.01] transition-transform duration-300">
+<div class="size-20 rounded-full bg-white shadow-lg shadow-cobalt-dark/5 flex items-center justify-center relative z-10 border border-cobalt-subtle group-hover:border-cobalt-light transition-colors">
+<span class="material-symbols-outlined text-cobalt-DEFAULT text-4xl group-hover:-translate-y-1 transition-transform duration-300">cloud_upload</span>
+</div>
+<div class="text-center z-10">
+<p class="text-lg font-medium text-slate-700">Drag and drop video source</p>
+<p class="text-sm text-slate-400 mt-1 font-light">MP4, MOV or WebM up to 4GB</p>
+</div>
+<div class="mt-4 px-5 py-2 rounded-full bg-cobalt-subtle text-cobalt-dark text-xs font-bold uppercase tracking-widest hover:bg-cobalt-DEFAULT hover:text-white transition-colors z-10">
+                                        Select Files
+                                    </div>
+<div class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<div class="absolute top-10 left-10 size-2 bg-emerald-400 rounded-full blur-[2px]"></div>
+<div class="absolute bottom-20 right-20 size-3 bg-cobalt-light rounded-full blur-[4px]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-8 border border-cobalt-subtle">
+<div class="flex items-center gap-2 mb-6 border-b border-slate-100 pb-4">
+<span class="material-symbols-outlined text-slate-400 text-lg">edit_note</span>
+<h2 class="text-sm font-bold text-slate-500 uppercase tracking-widest">Lesson Details</h2>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 ml-1">Lesson Title</label>
+<input class="glass-input w-full rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:ring-0 transition-all text-lg font-light" placeholder="e.g., Advanced React Patterns: Composition" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 ml-1">Difficulty Level</label>
+<div class="relative">
+<select class="glass-input w-full rounded-xl px-4 py-3 text-slate-800 focus:ring-0 transition-all appearance-none cursor-pointer">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+<option selected="">Architect Tier</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-3.5 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 ml-1">Prerequisites</label>
+<input class="glass-input w-full rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:ring-0 transition-all" placeholder="e.g., React Basics, JavaScript ES6" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 ml-1">Summary</label>
+<textarea class="glass-input w-full rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:ring-0 transition-all resize-none" placeholder="Brief overview of what students will learn..." rows="3"></textarea>
+</div>
+</div>
+<div class="mt-8 flex justify-end gap-4">
+<button class="px-6 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-colors font-medium text-sm">Cancel</button>
+<button class="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-action to-emerald-500 text-white shadow-lg shadow-emerald-900/10 hover:shadow-emerald-900/20 hover:-translate-y-0.5 transition-all font-medium text-sm tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+                                    Publish Lesson
+                                </button>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="glass-card rounded-2xl p-6 h-full flex flex-col border border-cobalt-subtle">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-light text-slate-800">Recent Uploads</h3>
+<button class="size-8 rounded-lg hover:bg-cobalt-subtle flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-slate-400 text-lg">filter_list</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="p-3 rounded-xl bg-white border border-slate-100 hover:border-amber-200 hover:shadow-md transition-all group cursor-pointer">
+<div class="flex gap-3">
+<div class="w-16 h-12 bg-slate-100 rounded-lg bg-cover bg-center shrink-0 relative overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0nyQwqKLUU0Lp7tGQCiWtJSFKy5jmUZPQHaKFY_SPHqksRSrQFAfRWDzookh7zIAOA_DsDmd-LlkO5PRirjMP3DLRlmAYZK2qzwgmRqrPhbJNFmaEBBhFVpPTtmXSBiEAG4WupRLv7U7pHDyxLJxI7k6IUi0cIVmC4kazGOfnKdlyyOmhbZV_A6x8431tbonwn252s5tRJvwYdSzGU54fgg5i2YwX6mz87ycrBJrfbCPuVsr5wMg5d9-xKDkd95hf5t1Np-eGqkrc');">
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center group-hover:bg-black/10 transition-colors">
+<span class="material-symbols-outlined text-white text-sm">play_arrow</span>
+</div>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<h4 class="text-sm font-medium text-slate-800 truncate">System Scalability 101</h4>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-400 font-mono">2h ago</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-light text-amber-600 border border-amber-200">In Review</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-white border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all group cursor-pointer">
+<div class="flex gap-3">
+<div class="w-16 h-12 bg-slate-100 rounded-lg bg-cover bg-center shrink-0 relative overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_Dv5SSGCbaCNMWExCqPTXV-LdXck0yYIC8sn3thq9Q1cNhK58dpb6bIEEBlQkmWPAJrAV5l4D2mIA9fg9QlhUCz6052UHnC41yzgVZxX0a6qUKuPQ8xhWI-rBVBLhJ-hcfGLV-2whXJpxFR4I0p2HoE9hi02bdRG2l4pXQJh11bAXqTG_u0duCH6_GjlpwcJrwSE2cl7IOXJdPdH-QLQffC67cXdcd0k1ebdXxmrNuxkvPJBNI-t0ekcjE92nHLV2Uhid2W9yTvt7');">
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center group-hover:bg-black/10 transition-colors">
+<span class="material-symbols-outlined text-white text-sm">play_arrow</span>
+</div>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<h4 class="text-sm font-medium text-slate-800 truncate">React Hooks Deep Dive</h4>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-400 font-mono">Yesterday</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-action border border-emerald-100">Published</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-white border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all group cursor-pointer">
+<div class="flex gap-3">
+<div class="w-16 h-12 bg-slate-800 rounded-lg flex items-center justify-center shrink-0 relative overflow-hidden">
+<span class="material-symbols-outlined text-slate-600">code</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<h4 class="text-sm font-medium text-slate-800 truncate">Graph Theory Intro</h4>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-400 font-mono">3d ago</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-action border border-emerald-100">Published</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-white border border-slate-100 hover:border-cobalt-light/30 hover:shadow-md transition-all group cursor-pointer opacity-70 hover:opacity-100">
+<div class="flex gap-3">
+<div class="w-16 h-12 bg-slate-50 rounded-lg flex items-center justify-center shrink-0 border border-slate-100 border-dashed">
+<span class="material-symbols-outlined text-slate-300">movie_edit</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<h4 class="text-sm font-medium text-slate-500 truncate italic">Untitled Draft...</h4>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-400 font-mono">Just now</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-500 border border-slate-200">Draft</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6">
+<div class="p-4 rounded-xl bg-gradient-to-br from-cobalt-dark to-cobalt-DEFAULT text-white shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-bl-full blur-xl"></div>
+<h4 class="font-medium relative z-10">Creator Pro Tips</h4>
+<p class="text-xs text-blue-100 mt-2 leading-relaxed relative z-10">Use 4K resolution for better engagement on Architect-level courses.</p>
+<button class="mt-3 text-[10px] font-bold uppercase tracking-widest text-emerald-300 hover:text-white transition-colors flex items-center gap-1">
+                                        Read Guidelines <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

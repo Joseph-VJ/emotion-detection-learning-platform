@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "timestamp": "20260209-154126",
+    "total_checks": 8,
+    "passed": 5,
+    "failed": 3
+  },
+  "results": [
+    {
+      "role": "customer",
+      "screenshot": "reports\\profile-role-walkthrough-20260209-154126\\customer-profile.png",
+      "checks": [
+        {
+          "check": "Sidebar has Profile entry and navigates to profile page",
+          "status": "PASS",
+          "evidence": "Clicked Profile item from sidebar"
+        },
+        {
+          "check": "Role-specific profile heading rendered",
+          "status": "PASS",
+          "evidence": "Expected heading: Learner Profile"
+        },
+        {
+          "check": "Profile edit fields are visible",
+          "status": "PASS",
+          "evidence": "Display Name and Email inputs found"
+        },
+        {
+          "check": "Logout button is visible on profile page",
+          "status": "PASS",
+          "evidence": "Logout control visible in profile action row"
+        },
+        {
+          "check": "Profile info can be edited and saved",
+          "status": "PASS",
+          "evidence": "Saved name changed from 'Demo Student' to 'Demo Student QA'"
+        },
+        {
+          "check": "Profile flow execution",
+          "status": "FAIL",
+          "evidence": "Unhandled error: Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+        }
+      ]
+    },
+    {
+      "role": "creator",
+      "screenshot": "reports\\profile-role-walkthrough-20260209-154126\\creator-profile.png",
+      "checks": [
+        {
+          "check": "Profile flow execution",
+          "status": "FAIL",
+          "evidence": "Unhandled error: Page.goto: Page crashed\nCall log:\n  - navigating to \"http://localhost:5173/\", waiting until \"load\"\n"
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "screenshot": "reports\\profile-role-walkthrough-20260209-154126\\admin-profile.png",
+      "checks": [
+        {
+          "check": "Profile flow execution",
+          "status": "FAIL",
+          "evidence": "Unhandled error: Page.goto: Page crashed\nCall log:\n  - navigating to \"http://localhost:5173/\", waiting until \"load\"\n"
+        }
+      ]
+    }
+  ]
+}
